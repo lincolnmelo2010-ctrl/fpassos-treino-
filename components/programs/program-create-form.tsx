@@ -1,8 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
+import { validationMessage } from '@/i18n/validation-errors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { Card, CardContent } from '@/components/ui/card';
@@ -13,11 +14,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { programInputSchema, type ProgramInput } from '@/lib/schemas/program';
 
 export function ProgramCreateForm() {
+  const locale = useLocale();
   const t = useTranslations('programs');
   const router = useRouter();
   const form = useForm<ProgramInput>({
     resolver: zodResolver(programInputSchema),
-    defaultValues: { name: '', phase: 'Hypertrophy', description: '' },
+    defaultValues: { name: '', phase: locale === 'pt' ? 'Hipertrofia' : 'Hypertrophy', description: '' },
   });
 
   async function onSubmit(values: ProgramInput) {
@@ -48,7 +50,7 @@ export function ProgramCreateForm() {
               {...form.register('name')}
             />
             {form.formState.errors.name && (
-              <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.name.message, locale)}</p>
             )}
           </div>
 
@@ -60,7 +62,7 @@ export function ProgramCreateForm() {
               {...form.register('phase')}
             />
             {form.formState.errors.phase && (
-              <p className="text-sm text-destructive">{form.formState.errors.phase.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.phase.message, locale)}</p>
             )}
           </div>
 

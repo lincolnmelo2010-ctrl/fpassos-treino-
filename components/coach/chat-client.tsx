@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Dumbbell, Loader2, MessageSquarePlus, Send } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { toast } from 'sonner';
@@ -43,6 +43,7 @@ export function ChatClient({
   providerLabel,
   apiKeyEnvVar,
 }: Props) {
+  const locale = useLocale();
   const t = useTranslations('coach.chat');
   const common = useTranslations('common');
   const [conversations, setConversations] = useState(initialConversations);
@@ -116,7 +117,7 @@ export function ChatClient({
       if (!res.ok || !res.body) {
         const j = (await res.json().catch(() => ({}))) as { error?: string } & AiErrorFields;
         // A provider failure carries a stable code: show its translation.
-        throw new Error(aiErrorMessage(common, j) ?? j.error ?? `Error ${res.status}`);
+        throw new Error(aiErrorMessage(common, j) ?? (locale === 'pt' ? common('errors.generic') : j.error) ?? `Error ${res.status}`);
       }
 
       const reader = res.body.getReader();
@@ -136,12 +137,12 @@ export function ChatClient({
       const localized = failure ? aiErrorMessage(common, failure) : null;
       if (failure && localized) {
         toast.error(localized);
-        replaceAssistant(`${failure.text}\n\n[error] ${localized}`);
+        replaceAssistant(`${failure.text}\n\n[${locale === 'pt' ? 'erro' : 'error'}] ${localized}`);
       }
     } catch (e) {
-      const msg = e instanceof Error ? e.message : 'Chat failed.';
+      const msg = e instanceof Error ? e.message : locale === 'pt' ? 'Não foi possível enviar a mensagem.' : 'Chat failed.';
       toast.error(msg);
-      appendToAssistant(`\n\n[error] ${msg}`);
+      appendToAssistant(`\n\n[${locale === 'pt' ? 'erro' : 'error'}] ${msg}`);
     } finally {
       setStreaming(false);
     }
@@ -163,7 +164,7 @@ export function ChatClient({
         })),
       );
     } catch {
-      toast.error('Could not load that conversation.');
+      toast.error(locale === 'pt' ? 'Não foi possível carregar essa conversa.' : 'Could not load that conversation.');
     }
   }
 

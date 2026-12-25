@@ -2,8 +2,9 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
+import { validationMessage } from '@/i18n/validation-errors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import type { Program } from '@/lib/prisma-client';
@@ -27,6 +28,7 @@ interface Props {
 }
 
 export function ProgramEditDialog({ open, onOpenChange, program }: Props) {
+  const locale = useLocale();
   const t = useTranslations('programs');
   const common = useTranslations('common');
   const router = useRouter();
@@ -75,14 +77,14 @@ export function ProgramEditDialog({ open, onOpenChange, program }: Props) {
             <Label htmlFor="name">{common('fields.name')}</Label>
             <Input id="name" {...form.register('name')} />
             {form.formState.errors.name && (
-              <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.name.message, locale)}</p>
             )}
           </div>
           <div className="space-y-2">
             <Label htmlFor="phase">{t('phase')}</Label>
             <Input id="phase" {...form.register('phase')} />
             {form.formState.errors.phase && (
-              <p className="text-sm text-destructive">{form.formState.errors.phase.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.phase.message, locale)}</p>
             )}
           </div>
           <div className="space-y-2">

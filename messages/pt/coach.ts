@@ -2,10 +2,10 @@ import { coach as english } from '../en/coach';
 import type { MessageShape } from '@/i18n/message-types';
 
 export const coach = {
-  title: 'Coach',
+  title: 'Treinador',
   description: 'Resumo semanal do seu treino feito por IA.',
   chatTitle: 'Chat',
-  chatDescription: 'Converse com seu coach tendo seus dados de treino como contexto.',
+  chatDescription: 'Converse com seu treinador tendo seus dados de treino como contexto.',
   conversation: 'Conversa',
   client: {
     generating: 'Gerando (10-20 s)...',
@@ -14,7 +14,7 @@ export const coach = {
     unknownError: 'Erro desconhecido',
     tooManyDebriefs: 'Você pediu resumos demais. Tente novamente mais tarde.',
     keyMissing: 'Chave de {provider} ausente',
-    keySetup: 'Defina {variable} no .env para ativar o coach.',
+    keySetup: 'Defina {variable} no .env para ativar o treinador.',
     applied: 'Aplicado',
     debriefFrom: 'Resumo de {date}',
     weekOf: 'Semana de {date}',
@@ -23,10 +23,10 @@ export const coach = {
     apiKey: 'Defina {variable} no .env para ativar o chat.',
     liveSession: 'Sessão em andamento anexada.',
     new: 'Nova',
-    placeholder: 'Mande uma mensagem para o seu coach...',
+    placeholder: 'Mande uma mensagem para o seu treinador...',
     send: 'Enviar',
     liveSessionDescription:
-      'O coach vê as séries registradas até agora e as metas do programa para este treino.',
+      'O treinador vê as séries registradas até agora e as metas do programa para este treino.',
     emptySession:
       'Dúvida no meio do treino? Pergunte sobre a próxima série, uma carga que parece estranha ou a troca de um exercício.',
     empty:
@@ -35,7 +35,7 @@ export const coach = {
       'O chat dá conselhos, mas não pode editar seus dados. Aplique as mudanças você mesmo na página de programas ou a partir do resumo semanal.',
   },
   context: {
-    title: 'O que o seu coach vê',
+    title: 'O que o seu treinador vê',
     teaser: 'O contexto de treino por trás de cada resumo. Toque para expandir.',
     history: 'Histórico de treino',
     goals: 'Metas',
@@ -47,7 +47,7 @@ export const coach = {
     historySummary:
       '{weeks, plural, one {# semana} other {# semanas}} de histórico recente com {exercises, plural, one {# exercício} other {# exercícios}}.',
     noHistory:
-      'Nenhuma sessão registrada ainda: o coach começa a aprender a partir do seu primeiro treino.',
+      'Nenhuma sessão registrada ainda: o treinador começa a aprender a partir do seu primeiro treino.',
     goalProgress: '({percent}% da meta)',
     stalled: 'Exercícios estagnados: {names}.',
     noStalled: 'Nenhum exercício estagnado detectado.',
@@ -64,7 +64,7 @@ export const coach = {
       'A IA recebe um resumo compacto como este e seus registros recentes série a série; nunca os dados da sua conta nem nada fora do seu histórico de treino.',
   },
   note: {
-    title: 'Nota para o seu coach',
+    title: 'Nota para o seu treinador',
     description:
       'Adicione o contexto que os dados de treino não mostram, como uma lesão, uma doença ou uma viagem.',
     placeholder: 'ex.: Meu ombro está incomodando, pegue leve nos exercícios de empurrar esta semana.',

@@ -179,7 +179,7 @@ export const programs = {
     adjustedTitle:
       '{count, plural, one {# waarde aangepast} other {# waarden aangepast}} aan de toegestane bereiken',
     adjustedDescription:
-      'De AI gaf waarden die GymCoach niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift. Controleer ze voordat je het programma aanmaakt.',
+      'De AI gaf waarden die FPassos Treino niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift. Controleer ze voordat je het programma aanmaakt.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

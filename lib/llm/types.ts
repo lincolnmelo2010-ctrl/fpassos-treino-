@@ -27,6 +27,8 @@ export interface LlmCompletionRequest {
   // without matching a sentence of the system prompt, which a rewording of
   // the prompt would silently break.
   task?: LlmTask;
+  // Display language for canned demo content; real providers receive only their existing prompt fields.
+  locale?: string;
 }
 
 // The calls the demo provider routes on an explicit marker. Others are still

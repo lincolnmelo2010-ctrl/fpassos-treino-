@@ -1,5 +1,7 @@
 'use client';
 
+import { useTrainingName } from '@/components/shared/use-training-name';
+
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -44,6 +46,7 @@ const DEFAULT_DURATION_MIN = 60;
 // it was, then enter the sets in the history editor. The session is created
 // finished, so it never becomes or disturbs the session in progress.
 export function LogPastWorkoutButton({ workouts, gyms, activeGymId }: Props) {
+  const trainingName = useTrainingName();
   const t = useTranslations('history.logPast');
   const edit = useTranslations('history.edit');
   const session = useTranslations('session');
@@ -132,7 +135,7 @@ export function LogPastWorkoutButton({ workouts, gyms, activeGymId }: Props) {
                   <SelectItem value={FREESTYLE}>{t('freestyle')}</SelectItem>
                   {workouts.map((workout) => (
                     <SelectItem key={workout.id} value={workout.id}>
-                      {workout.name}
+                      {trainingName(workout.name)}
                     </SelectItem>
                   ))}
                 </SelectContent>

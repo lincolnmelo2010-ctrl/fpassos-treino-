@@ -298,6 +298,7 @@ export interface TodayWorkoutDraft {
 export async function draftTodayWorkout(
   userId: string,
   request: TodayWorkoutRequest,
+  locale?: string,
 ): Promise<TodayWorkoutDraft> {
   const plan = await buildTodayWorkoutPlan(userId, request);
   const provider = getLlmProvider();
@@ -306,6 +307,7 @@ export async function draftTodayWorkout(
     messages: [{ role: 'user', content: todayUserMessage(plan.context) }],
     maxTokens: 4000,
     task: 'today-workout',
+    ...(locale ? { locale } : {}),
   });
   const { workout, adjustments } = validateTodayWorkout(text, plan);
   return { draftId: randomUUID(), workout, adjustments };

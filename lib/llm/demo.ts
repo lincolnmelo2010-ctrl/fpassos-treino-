@@ -140,6 +140,43 @@ const DEMO_PROGRAM = {
   ],
 };
 
+const DEBRIEF_PT_TEXT = "## Resumo semanal\n\nBoa semana: 3 sessões registradas e volume de trabalho cerca de 4% maior que na semana anterior.\n\n**Em progresso**\n- Supino reto com barra: 70 kg x 8 com RIR 2 na série principal; o 1RM estimado subiu novamente.\n- Barra fixa pronada: repetições bem executadas em todas as séries, pronta para aumento de carga.\n\n**Recordes pessoais**\n- Novo recorde no supino reto com barra: 70 kg x 8 superou seu melhor 1RM estimado.\n\n**Meta**\n- Supino reto com barra: 92% do objetivo de 80 kg x 8 (escala do 1RM estimado).\n\n**Atenção: possível platô**\n- Elevação lateral na polia ficou estável: 1RM estimado sem mudança nas últimas três sessões, na mesma carga e repetições.\n\n**Sinais de fadiga**\n- RIR em torno de 2; não há indicação de semana de recuperação nesta demonstração.\n\n**Condicionamento**\n- 95 dos 150 minutos semanais registrados (9,6 km em duas sessões de cardio), contra 60 minutos na semana anterior. O volume aeróbico cresceu e ainda é moderado.\n- A corrida mais longa aconteceu na véspera do treino de pernas. Evite concentrar esforços intensos de corrida junto aos dias pesados de pernas.\n\n**Sugestões para a próxima semana**\n- Aumentar o supino para 72,5 kg nas primeiras séries de trabalho, em linha com a meta.\n- Priorizar um pouco mais o volume de deltoide lateral.\n\n**Pontos de atenção**\n- Nenhuma observação sinalizada nas sessões.\n- A anotação sobre desconforto no ombro foi considerada. Mantenha o trabalho de empurrar conservador; atualize a nota quando necessário.";
+const CHAT_PT = "Em resumo: o supino está progredindo e o volume de treino de peito está adequado.\n\n- **Supino:** tendência de aumento do 1RM estimado (cerca de 6% em oito semanas), com RIR próximo de 2. Aumente cerca de 2,5 kg quando atingir o topo da faixa em todas as séries.\n- **Volume de peito:** aproximadamente 13–15 séries exigentes por semana; não há necessidade de acrescentar mais neste momento.\n- **Próximo treino:** busque o topo da faixa no supino inclinado com halteres e só acrescente uma série de crucifixo se a recuperação estiver boa.\n\nQuer transformar isso em metas concretas de carga para o próximo treino de empurrar?";
+const CHAT_IN_SESSION_PT = "Entendi — estou observando seu treino em andamento.\n\n- **Agora:** as séries registradas estão na meta ou acima dela. Mantenha a carga para as séries restantes e pare com RIR 2.\n- **Atenção ao ombro:** se um exercício de empurrar causar desconforto, reduza a carga em cerca de 10% na próxima série ou passe ao próximo exercício. Nunca force uma articulação dolorida.\n- **Descanso:** respeite o intervalo programado antes da próxima série.\n\nRegistre como se sentiu na próxima série e pergunte novamente se não melhorar.";
+
+function portugueseDebrief(): string {
+  // Reuse every original structured adjustment, changing only human-readable fields.
+  const match = DEBRIEF.match(/<adjustments>([\s\S]*)<\/adjustments>/);
+  const adjustments = match?.[1] ? JSON.parse(match[1]) as Array<Record<string, unknown>> : [];
+  const text = [
+    { summary: 'Acrescentar uma série e aumentar um pouco a carga', rationale: 'As repetições da série principal ficaram no topo da faixa com RIR 2 por duas semanas.' },
+    { summary: 'Manter a carga, aumentar as repetições e acrescentar uma série', rationale: 'O deltoide lateral está atrasado e o exercício estagnou; priorize o volume nesse grupo.' },
+  ];
+  return DEBRIEF_PT_TEXT + '\n\n<adjustments>\n' + JSON.stringify(adjustments.map((item, i) => ({ ...item, ...text[i] })), null, 2) + '\n</adjustments>';
+}
+
+function portugueseDemoProgram() {
+  const names: Record<string, string> = { Push: 'Empurrar', Pull: 'Puxar', Legs: 'Pernas' };
+  const notes: Record<string, string> = {
+    'Steady finisher: legs, hips, then arms.': 'Finalização em ritmo constante: pernas, quadril e depois braços.',
+    'Easy treadmill cooldown, conversational pace.': 'Desaquecimento leve na esteira, em ritmo de conversa.',
+  };
+  return {
+    ...DEMO_PROGRAM,
+    name: 'Empurrar / Puxar / Pernas — Hipertrofia',
+    description: 'Divisão PPL de 3 dias focada em hipertrofia, começando pelos compostos, com 10 a 20 séries exigentes por grupo muscular a cada semana.',
+    phase: 'Hipertrofia',
+    workouts: DEMO_PROGRAM.workouts.map((workout) => ({
+      ...workout,
+      name: names[workout.name] ?? workout.name,
+      exercises: workout.exercises.map((exercise) => ({
+        ...exercise,
+        ...('notes' in exercise && exercise.notes ? { notes: notes[exercise.notes] ?? exercise.notes } : {}),
+      })),
+    })),
+  };
+}
+
 // AI-parsed set logging (issue #210): a canned structured parse so the no-key
 // flow exercises the free-text logging path. The marker word "BENCHMARK" in the
 // set description selects this branch; the kind (strength vs cardio) is read
@@ -160,7 +197,7 @@ const DEMO_SET_PARSE_CARDIO = JSON.stringify({
 // payload: the chat context also contains "workouts", which fooled an earlier
 // heuristic). The set-parse prompt also reads the user message to pick the
 // strength vs cardio shape and to honor the unparseable marker.
-function cannedResponse(system: string, userText = ''): string {
+function cannedResponse(system: string, userText = '', locale?: string): string {
   if (system.includes('parse ONE natural-language description')) {
     // Mirror the contract: non-set text returns the refusal sentinel.
     if (/\bUNPARSEABLE\b/i.test(userText)) return '{"error":"unparseable"}';
@@ -168,13 +205,13 @@ function cannedResponse(system: string, userText = ''): string {
       ? DEMO_SET_PARSE_CARDIO
       : DEMO_SET_PARSE_STRENGTH;
   }
-  if (system.includes('<adjustments>')) return DEBRIEF; // weekly debrief prompt
-  if (system.includes('SINGLE JSON object')) return JSON.stringify(DEMO_PROGRAM, null, 2); // program generation prompt
+  if (system.includes('<adjustments>')) return locale === 'pt' ? portugueseDebrief() : DEBRIEF; // weekly debrief prompt
+  if (system.includes('SINGLE JSON object')) return JSON.stringify(locale === 'pt' ? portugueseDemoProgram() : DEMO_PROGRAM, null, 2); // program generation prompt
   // In-session chat: the appended payload JSON carries a "currentSession" key
   // only when a live session is attached (the quoted form cannot appear in the
   // stable prompt text, which mentions currentSession without quotes).
-  if (system.includes('"currentSession"')) return CHAT_IN_SESSION;
-  return CHAT; // conversational coach
+  if (system.includes('"currentSession"')) return locale === 'pt' ? CHAT_IN_SESSION_PT : CHAT_IN_SESSION;
+  return locale === 'pt' ? CHAT_PT : CHAT; // conversational coach
 }
 
 // The last user message text, used by the set-parse branch to read the kind and
@@ -193,8 +230,8 @@ function lastUserText(req: LlmCompletionRequest): string {
 export function demoAnswer(req: LlmCompletionRequest): string {
   const userText = lastUserText(req);
   // "Plan today for me" (issue #539): a draft built from the context sent.
-  if (req.task === 'today-workout') return demoTodayWorkout(userText);
-  return cannedResponse(req.system, userText);
+  if (req.task === 'today-workout') return demoTodayWorkout(userText, req.locale);
+  return cannedResponse(req.system, userText, req.locale);
 }
 
 export class DemoProvider implements LlmProvider {

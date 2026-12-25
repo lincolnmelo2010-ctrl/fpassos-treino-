@@ -1,0 +1,7 @@
+# Optional override for a private HTTPS reverse proxy on the SAME host.
+# The base file retains the 127.0.0.1 binding and exclusive test data.
+# This does not configure DNS, TLS, tunnels or a public listener.
+services:
+  app:
+    environment:
+      SESSION_COOKIE_SECURE: 'true'

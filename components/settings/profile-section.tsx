@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Loader2, Save, User } from 'lucide-react';
 import { toast } from 'sonner';
 import type {
@@ -61,6 +61,7 @@ function numOrEmpty(n: number | null): string {
 }
 
 export function ProfileSection({ initial }: Props) {
+  const locale = useLocale();
   const t = useTranslations('settings.profile');
   const common = useTranslations('common');
   const [displayName, setDisplayName] = useState(initial.displayName ?? '');
@@ -165,7 +166,7 @@ export function ProfileSection({ initial }: Props) {
               step="0.1"
               value={bodyweight}
               onChange={(e) => setBodyweight(e.target.value)}
-              placeholder="e.g. 75"
+              placeholder={locale === 'pt' ? 'ex.: 75' : 'e.g. 75'}
             />
             {!rangeOk(bodyweight, 20, 300) && (
               <p className="text-xs text-rose-600">{t('bodyweightRange')}</p>
@@ -183,7 +184,7 @@ export function ProfileSection({ initial }: Props) {
               step="1"
               value={heightCm}
               onChange={(e) => setHeightCm(e.target.value)}
-              placeholder="e.g. 178"
+              placeholder={locale === 'pt' ? 'ex.: 178' : 'e.g. 178'}
             />
             {!rangeOk(heightCm, 100, 250) && (
               <p className="text-xs text-rose-600">{t('heightRange')}</p>
@@ -219,7 +220,7 @@ export function ProfileSection({ initial }: Props) {
               step="1"
               value={weeklyFrequency}
               onChange={(e) => setWeeklyFrequency(e.target.value)}
-              placeholder="e.g. 3"
+              placeholder={locale === 'pt' ? 'ex.: 3' : 'e.g. 3'}
             />
             {!rangeOk(weeklyFrequency, 1, 14) && (
               <p className="text-xs text-rose-600">{t('weeklyFrequencyRange')}</p>

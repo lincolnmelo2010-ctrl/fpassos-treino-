@@ -171,7 +171,7 @@ export const settings = {
       description: '从 Apple 健康导入有氧训练：{hint}。先在此预览，再确认导入。',
       chooseFile: '选择 export.zip',
       privacy:
-        '无论导出文件有多大，都只在本设备上读取：发送到你的 GymCoach 服务器的只有训练摘要（类型、日期、时长、距离、心率）。力量训练会被跳过，训练历史中已有的训练不会重复导入。',
+        '无论导出文件有多大，都只在本设备上读取：发送到你的 FPassos Treino 服务器的只有训练摘要（类型、日期、时长、距离、心率）。力量训练会被跳过，训练历史中已有的训练不会重复导入。',
       reading: '正在读取导出文件：{read} / {total} MB',
       sending: '正在发送第 {done} 批，共 {total} 批',
       waiting: '已达到导入频率上限，{seconds} 秒后继续',
@@ -195,7 +195,7 @@ export const settings = {
       description: '从 Strava 导入活动：{hint}。先在此预览，再确认导入。',
       chooseFile: '选择 Strava 存档',
       privacy:
-        '存档只在本设备上解压：发送到你的 GymCoach 服务器的只有活动文件（FIT、GPX、TCX），照片和其他内容都不会被读取。导入限制为每分钟 10 次请求，历史较长时需要一些时间，请保持此标签页打开。训练历史中已有的活动不会重复导入。',
+        '存档只在本设备上解压：发送到你的 FPassos Treino 服务器的只有活动文件（FIT、GPX、TCX），照片和其他内容都不会被读取。导入限制为每分钟 10 次请求，历史较长时需要一些时间，请保持此标签页打开。训练历史中已有的活动不会重复导入。',
       checking: '正在检查存档：{read} / {total} MB，{count, plural, other {已检查 # 个活动}}',
       importing: '正在导入：{read} / {total} MB，{count, plural, other {已发送 # 个活动}}',
       waiting: '已达到导入频率上限，{seconds} 秒后继续',
@@ -209,7 +209,7 @@ export const settings = {
       byType: '{name}：{count}',
       duplicates: '{count, plural, other {# 个活动已在训练历史中，将被跳过}}',
       withoutFile: '{count, plural, other {# 个活动没有文件（在 Strava 中手动录入），将被跳过}}',
-      unsupported: '{count, plural, other {# 个文件的格式 GymCoach 无法读取，将被跳过}}',
+      unsupported: '{count, plural, other {# 个文件的格式 FPassos Treino 无法读取，将被跳过}}',
       tooLarge: '{count, plural, other {# 个文件超过 5 MB，将被跳过}}',
       unreadableFiles: '{count, plural, other {# 个文件无法读取，将被跳过}}',
       skippedFiles: '将被跳过的文件',
@@ -218,7 +218,7 @@ export const settings = {
   },
   mcp: {
     title: 'ChatGPT 与 MCP',
-    description: '允许外部 AI 智能体连接你的 GymCoach 数据。连接令牌可以随时撤销。',
+    description: '允许外部 AI 智能体连接你的 FPassos Treino 数据。连接令牌可以随时撤销。',
     keyName: '连接名称',
     create: '创建连接',
     created: 'MCP 连接已创建。',

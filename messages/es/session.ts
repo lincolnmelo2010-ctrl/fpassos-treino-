@@ -54,7 +54,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# valor ajustado} other {# valores ajustados}} a los rangos permitidos',
     adjustedDescription:
-      'La IA devolvió valores que GymCoach no acepta. Cada uno se movió al valor permitido más cercano, nunca a una prescripción más exigente.',
+      'La IA devolvió valores que FPassos Treino no acepta. Cada uno se movió al valor permitido más cercano, nunca a una prescripción más exigente.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Un ejercicio de esta sesión ya no está disponible en este gimnasio. Genera otra sesión.',

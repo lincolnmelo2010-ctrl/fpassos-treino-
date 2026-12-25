@@ -1,6 +1,18 @@
 <div align="center">
 
-# GymCoach
+# FPassos Treino
+
+**Aplicativo de treino da FPassos, baseado no GymCoach.**
+
+Interface em português do Brasil por padrão, com registro de treinos, histórico, progresso, programas, catálogo de exercícios e treinador com IA. Os recursos e os formatos de dados originais permanecem compatíveis.
+
+O projeto é uma personalização do [GymCoach](https://github.com/gymcoach-app/gymcoach), distribuído sob a licença MIT. A licença e os créditos originais são preservados. A marca e as fotografias FPassos foram fornecidas pelo proprietário para esta personalização.
+
+**Para experimentar a versão personalizada sem tocar em produção:** siga o [roteiro de homologação local do FPassos Treino](docs/fpassos-homologacao.md). Ele compila este código, usa um banco e volumes exclusivos, e funciona sem chave de IA. Para executar a versão personalizada em outro ambiente autorizado, use o código desta branch/repositório e a opção de build a partir do código-fonte (`docker-compose.prod.yml`). A imagem pré-compilada do GymCoach e a demonstração pública mencionadas no texto original abaixo continuam pertencendo ao projeto original: não são a versão FPassos Treino. Preserve as configurações privadas, o banco e os volumes existentes; não recrie o banco para atualizar o visual.
+
+---
+
+## Projeto original: GymCoach
 
 **The self-hosted workout tracker with an AI coach that actually knows your training.**
 

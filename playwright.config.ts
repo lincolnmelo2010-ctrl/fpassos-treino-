@@ -41,6 +41,23 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
+    // Existing functional tests select English explicitly. The branding spec
+    // uses a fresh context to cover the Portuguese first-visit experience.
+    storageState: {
+      cookies: [
+        {
+          name: 'gymcoach.locale',
+          value: 'en',
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
   },
   webServer: {
     // LLM_PROVIDER=demo serves canned coach responses, so the AI flows (chat,

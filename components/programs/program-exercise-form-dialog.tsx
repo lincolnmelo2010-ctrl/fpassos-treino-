@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useForm } from 'react-hook-form';
+import { validationMessage } from '@/i18n/validation-errors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import type {
@@ -420,7 +421,7 @@ export function ProgramExerciseFormDialog(props: Props) {
               </SelectContent>
             </Select>
             {form.formState.errors.exerciseId && (
-              <p className="text-sm text-destructive">{form.formState.errors.exerciseId.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.exerciseId.message, locale)}</p>
             )}
           </div>
 
@@ -652,7 +653,7 @@ export function ProgramExerciseFormDialog(props: Props) {
                   />
                   {form.formState.errors.targetRepsMax && (
                     <p className="text-sm text-destructive">
-                      {form.formState.errors.targetRepsMax.message}
+                      {validationMessage(form.formState.errors.targetRepsMax.message, locale)}
                     </p>
                   )}
                 </div>

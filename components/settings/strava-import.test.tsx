@@ -153,7 +153,7 @@ describe('StravaImport', () => {
       screen.getByText('1 activity without a file (entered by hand on Strava) will be skipped'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('1 file in a format GymCoach does not read will be skipped'),
+      screen.getByText('1 file in a format FPassos Treino does not read will be skipped'),
     ).toBeInTheDocument();
     expect(screen.getByText('1 file over 5 MB will be skipped')).toBeInTheDocument();
     expect(

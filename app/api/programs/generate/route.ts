@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { localeForCookieHeader } from '@/i18n/config';
 import { z } from 'zod';
 import { handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
 import { LlmError } from '@/lib/llm';
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
       );
     }
     const { goal } = await parseJsonBody(req, bodySchema);
-    const { program, adjustments } = await generateProgramDraft(userId, goal);
+    const { program, adjustments } = await generateProgramDraft(userId, goal, localeForCookieHeader(req.headers.get("cookie")));
     return NextResponse.json({ program, adjustments });
   } catch (err) {
     if (err instanceof LlmError) {

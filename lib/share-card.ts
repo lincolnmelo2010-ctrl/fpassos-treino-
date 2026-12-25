@@ -2,6 +2,7 @@ import { formatCardioSet, sumCardioWorkingSets, type DistanceUnit } from '@/lib/
 import type { WeightUnit } from '@/lib/prisma-client';
 import { applyBodyweight, estimate1RM, totalVolume } from '@/lib/stats';
 import { formatWeight } from '@/lib/units';
+import { BRAND_NAME } from '@/lib/brand';
 
 // Summary card of a finished session, shared as an image (issue #576 part 3).
 // This module is the pure half: it turns the data the history page already
@@ -10,7 +11,7 @@ import { formatWeight } from '@/lib/units';
 // and is unit-testable without a translator or a canvas. Drawing lives in
 // lib/share-card-canvas.ts.
 
-export const SHARE_CARD_APP_NAME = 'GymCoach';
+export const SHARE_CARD_APP_NAME = BRAND_NAME;
 
 // A social portrait card (4:5).
 export const SHARE_CARD_WIDTH = 1080;
@@ -211,7 +212,7 @@ export function buildShareCard(input: ShareCardInput, options: ShareCardOptions)
     })),
     more: hidden > 0 ? labels.more(hidden) : null,
     empty: exercises.length === 0 ? labels.noSets : null,
-    fileName: `gymcoach-${input.dateKey}.png`,
+    fileName: `fpassos-treino-${input.dateKey}.png`,
   };
 }
 

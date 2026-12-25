@@ -54,7 +54,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# Wert angepasst} other {# Werte angepasst}}, damit sie in die erlaubten Bereiche passen',
     adjustedDescription:
-      'Die KI hat Werte geliefert, die GymCoach nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe.',
+      'Die KI hat Werte geliefert, die FPassos Treino nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Eine Übung dieser Einheit ist in diesem Studio nicht mehr verfügbar. Erstelle die Einheit neu.',

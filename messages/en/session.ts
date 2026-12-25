@@ -50,7 +50,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# value adjusted} other {# values adjusted}} to fit the allowed ranges',
     adjustedDescription:
-      'The AI returned values GymCoach does not accept. Each one was moved to the nearest allowed value, never to a heavier prescription.',
+      'The AI returned values FPassos Treino does not accept. Each one was moved to the nearest allowed value, never to a heavier prescription.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'An exercise of this session is no longer available at this gym. Regenerate the session.',

@@ -175,7 +175,7 @@ export const programs = {
     adjustedTitle:
       '{count, plural, one {# Wert angepasst} other {# Werte angepasst}}, damit sie in die erlaubten Bereiche passen',
     adjustedDescription:
-      'Die KI hat Werte geliefert, die GymCoach nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe. Prüfe sie, bevor du das Programm erstellst.',
+      'Die KI hat Werte geliefert, die FPassos Treino nicht akzeptiert. Jeder wurde auf den nächsten erlaubten Wert gesetzt, nie auf eine schwerere Vorgabe. Prüfe sie, bevor du das Programm erstellst.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

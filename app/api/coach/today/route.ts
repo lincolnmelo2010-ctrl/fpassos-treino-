@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { localeForCookieHeader } from '@/i18n/config';
 import { handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
 import { LlmError } from '@/lib/llm';
 import { aiErrorResponse } from '@/lib/ai-error-response';
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
       );
     }
     const request = await parseJsonBody(req, todayWorkoutRequestSchema);
-    const draft = await draftTodayWorkout(userId, request);
+    const draft = await draftTodayWorkout(userId, request, localeForCookieHeader(req.headers.get("cookie")));
     return NextResponse.json(draft, { status: 200 });
   } catch (err) {
     if (err instanceof LlmError) {

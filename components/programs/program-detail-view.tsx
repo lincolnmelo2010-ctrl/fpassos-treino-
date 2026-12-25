@@ -99,7 +99,7 @@ export function ProgramDetailView({ program, catalog }: Props) {
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <CardTitle className="text-xl">{displayName}</CardTitle>
-              <CardDescription>{program.phase}</CardDescription>
+              <CardDescription>{trainingName(program.phase)}</CardDescription>
             </div>
             {program.isActive && <Badge>{t('active')}</Badge>}
           </div>

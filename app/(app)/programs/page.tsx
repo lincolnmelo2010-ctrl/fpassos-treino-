@@ -73,7 +73,7 @@ export default async function ProgramsPage() {
                       </div>
                       <CardDescription className="text-xs">
                         {t('startedOn', {
-                          phase: p.phase,
+                          phase: getTrainingDisplayName(p.phase, locale),
                           date: format.dateTime(p.startDate, {
                             day: '2-digit',
                             month: '2-digit',

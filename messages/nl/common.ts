@@ -68,7 +68,7 @@ export const common = {
   language: {
     label: 'Taal',
     change: 'Taal wijzigen',
-    description: 'Kies de taal van de GymCoach-interface.',
+    description: 'Kies de taal van de FPassos Treino-interface.',
     english: 'Engels',
     french: 'Frans',
     russian: 'Russisch',
@@ -103,7 +103,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Sets die niet verzonden konden worden',
     unsentDescription:
-      'Sets die op dit apparaat zijn opgeslagen konden niet worden verzonden ({count}): hun training is niet gevonden in je account. Als iemand anders GymCoach op dit apparaat gebruikt, zijn ze misschien van die persoon en worden ze verzonden zodra die inlogt. Verwijder ze alleen als niemand ze nodig heeft.',
+      'Sets die op dit apparaat zijn opgeslagen konden niet worden verzonden ({count}): hun training is niet gevonden in je account. Als iemand anders FPassos Treino op dit apparaat gebruikt, zijn ze misschien van die persoon en worden ze verzonden zodra die inlogt. Verwijder ze alleen als niemand ze nodig heeft.',
     unsentKeep: 'Bewaren',
     unsentDiscard: 'Verwijderen',
     unsentDiscardError: 'De sets konden niet worden verwijderd. Probeer het opnieuw.',

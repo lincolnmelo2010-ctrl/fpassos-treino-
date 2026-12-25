@@ -68,7 +68,7 @@ export const common = {
   language: {
     label: '语言',
     change: '切换语言',
-    description: '选择 GymCoach 界面使用的语言。',
+    description: '选择 FPassos Treino 界面使用的语言。',
     english: '英语',
     french: '法语',
     russian: '俄语',
@@ -103,7 +103,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: '未能发送的组',
     unsentDescription:
-      '此设备上保存的组未能发送（{count} 组）：在你的账号中找不到对应的训练。如果还有其他人在此设备上使用 GymCoach，这些组可能属于对方，并会在对方登录后发送。仅在确定没有人需要时才丢弃。',
+      '此设备上保存的组未能发送（{count} 组）：在你的账号中找不到对应的训练。如果还有其他人在此设备上使用 FPassos Treino，这些组可能属于对方，并会在对方登录后发送。仅在确定没有人需要时才丢弃。',
     unsentKeep: '保留',
     unsentDiscard: '丢弃',
     unsentDiscardError: '无法丢弃这些组，请重试。',

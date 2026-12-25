@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Variables Shadcn/UI (palette zinc, mode sombre par défaut). */
+/* Shadcn/UI theme: the existing neutral layout, with FPassos brand accents. */
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -11,42 +11,42 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
+    --primary: 216 82% 40%;
     --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
+    --secondary: 216 30% 94%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
+    --accent: 216 38% 93%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
+    --border: 216 18% 87%;
     --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
+    --ring: 216 90% 48%;
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 216 24% 4%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --card: 216 20% 8%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 216 20% 8%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
+    --primary: 46 100% 50%;
+    --primary-foreground: 216 24% 4%;
+    --secondary: 216 20% 15%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
+    --accent: 216 24% 15%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
+    --border: 216 18% 19%;
     --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    --ring: 216 100% 54%;
   }
 }
 
@@ -98,3 +98,8 @@
     opacity: 0.4;
   }
 }
+
+/* Shared FPassos identity. Styling only — keeps the existing layout and data flows. */
+.fpassos-stripe { height: 3px; background: linear-gradient(90deg, #1675ff, #ffc400); }
+.fpassos-app { background-image: radial-gradient(ellipse at 0% 0%, hsl(216 100% 54% / 0.06), transparent 32rem); }
+.dark .fpassos-app { background-image: radial-gradient(ellipse at 0% 0%, hsl(216 100% 54% / 0.08), transparent 32rem); }

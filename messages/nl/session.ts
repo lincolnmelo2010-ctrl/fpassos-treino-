@@ -54,7 +54,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# waarde aangepast} other {# waarden aangepast}} aan de toegestane bereiken',
     adjustedDescription:
-      'De AI gaf waarden die GymCoach niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift.',
+      'De AI gaf waarden die FPassos Treino niet accepteert. Elke waarde is naar de dichtstbijzijnde toegestane waarde gezet, nooit naar een zwaarder voorschrift.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Een oefening van deze sessie is niet meer beschikbaar in deze sportschool. Genereer de sessie opnieuw.',

@@ -169,7 +169,7 @@ export const programs = {
     adjustedTitle:
       '{count, plural, other {已调整 # 个数值}}以符合允许范围',
     adjustedDescription:
-      'AI 返回了 GymCoach 不接受的数值。每个数值都已改为最接近的允许值，绝不会调成更重的处方。创建计划前请检查。',
+      'AI 返回了 FPassos Treino 不接受的数值。每个数值都已改为最接近的允许值，绝不会调成更重的处方。创建计划前请检查。',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

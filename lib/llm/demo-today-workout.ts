@@ -76,7 +76,7 @@ function readContext(userText: string): Record<string, unknown> | null {
 }
 
 // The canned answer: a JSON workout matching todayWorkoutSchema.
-export function demoTodayWorkout(userText: string): string {
+export function demoTodayWorkout(userText: string, locale?: string): string {
   const context = readContext(userText);
   const request = context && isRecord(context.request) ? context.request : {};
   const minutes = typeof request.minutes === 'number' ? request.minutes : 45;
@@ -103,7 +103,7 @@ export function demoTodayWorkout(userText: string): string {
       },
     ];
   });
-  if (listed.length === 0) return JSON.stringify(DEMO_TODAY_FALLBACK, null, 2);
+  if (listed.length === 0) return JSON.stringify(locale === 'pt' ? { ...DEMO_TODAY_FALLBACK, name: 'Corpo inteiro - 45 min' } : DEMO_TODAY_FALLBACK, null, 2);
 
   // Narrow by focus, then by freshness, each only when something is left.
   const focusGroups: readonly string[] = focus ? TODAY_FOCUS_MUSCLES[focus] : [];
@@ -141,9 +141,11 @@ export function demoTodayWorkout(userText: string): string {
     ...picked.filter((e) => e.category !== 'COMPOUND'),
   ];
 
+  const focusPt: Record<TodayFocus, string> = { FULL_BODY: 'Corpo inteiro', UPPER: 'Superiores', LOWER: 'Inferiores', PUSH: 'Empurrar', PULL: 'Puxar' };
+  const label = locale === 'pt' ? (focus ? focusPt[focus] : 'Músculos recuperados') : (focus ? FOCUS_LABEL[focus] : 'Fresh muscles');
   return JSON.stringify(
     {
-      name: `${focus ? FOCUS_LABEL[focus] : 'Fresh muscles'} - ${minutes} min`,
+      name: `${label} - ${minutes} min`,
       exercises: compoundsFirst.map((e) =>
         prescribe({
           name: e.name,

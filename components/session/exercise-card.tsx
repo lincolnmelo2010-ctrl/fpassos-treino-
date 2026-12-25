@@ -1,5 +1,8 @@
 'use client';
 
+import { getExerciseNotesDisplay } from '@/i18n/exercise-notes';
+import { localizeTemplateNote } from '@/i18n/program-templates';
+
 import { useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, ChevronUp, HelpCircle, Lightbulb, MoreHorizontal, TrendingUp } from 'lucide-react';
@@ -226,7 +229,7 @@ export function ExerciseCard({
         {exo.notes && (
           <p className="mt-1.5 flex items-start gap-1.5 text-sm text-muted-foreground">
             <Lightbulb className="mt-0.5 size-3.5 shrink-0" aria-hidden />
-            <span className="whitespace-pre-line">{exo.notes}</span>
+            <span className="whitespace-pre-line">{getExerciseNotesDisplay(exo.notes, locale)}</span>
           </p>
         )}
       </CardHeader>
@@ -346,7 +349,7 @@ export function ExerciseCard({
                     header; this block holds only the program-specific note so
                     the same text is never shown twice. */}
                 {programExercise.notes && (
-                  <p className="whitespace-pre-line">{programExercise.notes}</p>
+                  <p className="whitespace-pre-line">{localizeTemplateNote(programExercise.notes, locale)}</p>
                 )}
               </div>
             )}

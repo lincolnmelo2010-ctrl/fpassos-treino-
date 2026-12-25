@@ -36,9 +36,9 @@ describe('POST /api/coach rate limit', () => {
   it('allows 3 debriefs a minute, then answers 429 with Retry-After and stores nothing', async () => {
     const user = await seedUser('coach-burst@test.dev');
     for (let i = 0; i < 3; i++) {
-      expect((await requestDebrief()).status).toBe(200);
+      expect((await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }))).status).toBe(200);
     }
-    const limited = await requestDebrief();
+    const limited = await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }));
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get('Retry-After'))).toBeGreaterThan(0);
     expect(await db.coachSession.count({ where: { userId: user.id } })).toBe(3);
@@ -51,10 +51,10 @@ describe('POST /api/coach rate limit', () => {
     for (let i = 0; i < 20; i++) {
       // A new minute every 3 calls keeps the per-minute limit out of the way.
       if (i % 3 === 0) clock += 61_000;
-      expect((await requestDebrief()).status, `call ${i + 1}`).toBe(200);
+      expect((await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }))).status, `call ${i + 1}`).toBe(200);
     }
     clock += 61_000;
-    const limited = await requestDebrief();
+    const limited = await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }));
     expect(limited.status).toBe(429);
     expect(Number(limited.headers.get('Retry-After'))).toBeGreaterThan(60);
     expect(await db.coachSession.count({ where: { userId: user.id } })).toBe(20);
@@ -62,10 +62,10 @@ describe('POST /api/coach rate limit', () => {
 
   it('keeps each user on their own budget', async () => {
     await seedUser('coach-a@test.dev');
-    for (let i = 0; i < 3; i++) await requestDebrief();
-    expect((await requestDebrief()).status).toBe(429);
+    for (let i = 0; i < 3; i++) await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }));
+    expect((await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }))).status).toBe(429);
 
     await seedUser('coach-b@test.dev');
-    expect((await requestDebrief()).status).toBe(200);
+    expect((await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }))).status).toBe(200);
   });
 });

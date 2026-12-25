@@ -183,7 +183,7 @@ export const settings = {
         'Porta qui i tuoi allenamenti cardio da Apple Salute: {hint}. Controlla l’anteprima, poi conferma.',
       chooseFile: 'Scegli export.zip',
       privacy:
-        'L’esportazione viene letta su questo dispositivo, qualunque sia la sua dimensione: al tuo server GymCoach vengono inviati solo i riepiloghi degli allenamenti (tipo, data, durata, distanza, frequenza cardiaca). Gli allenamenti di forza vengono saltati e quelli già presenti nel tuo storico non vengono importati due volte.',
+        'L’esportazione viene letta su questo dispositivo, qualunque sia la sua dimensione: al tuo server FPassos Treino vengono inviati solo i riepiloghi degli allenamenti (tipo, data, durata, distanza, frequenza cardiaca). Gli allenamenti di forza vengono saltati e quelli già presenti nel tuo storico non vengono importati due volte.',
       reading: 'Lettura dell’esportazione: {read} di {total} MB',
       sending: 'Invio del blocco {done} di {total}',
       waiting: 'Limite di importazione raggiunto, si riprende tra {seconds} s',
@@ -217,7 +217,7 @@ export const settings = {
         'Porta qui le tue attività di Strava: {hint}. Controlla l’anteprima, poi conferma.',
       chooseFile: 'Scegli l’archivio Strava',
       privacy:
-        'L’archivio viene decompresso su questo dispositivo: al tuo server GymCoach vengono inviati solo i file delle attività (FIT, GPX, TCX); le foto e tutto il resto non vengono mai letti. Le importazioni sono limitate a 10 richieste al minuto, quindi una cronologia lunga richiede un po’ di tempo: tieni aperta questa scheda. Le attività già presenti nella tua cronologia non vengono importate due volte.',
+        'L’archivio viene decompresso su questo dispositivo: al tuo server FPassos Treino vengono inviati solo i file delle attività (FIT, GPX, TCX); le foto e tutto il resto non vengono mai letti. Le importazioni sono limitate a 10 richieste al minuto, quindi una cronologia lunga richiede un po’ di tempo: tieni aperta questa scheda. Le attività già presenti nella tua cronologia non vengono importate due volte.',
       checking:
         'Controllo dell’archivio: {read} di {total} MB, {count, plural, one {# attività controllata} other {# attività controllate}}',
       importing:
@@ -239,7 +239,7 @@ export const settings = {
       withoutFile:
         '{count, plural, one {# attività senza file (inserita a mano su Strava) verrà saltata} other {# attività senza file (inserite a mano su Strava) verranno saltate}}',
       unsupported:
-        '{count, plural, one {# file in un formato che GymCoach non legge verrà saltato} other {# file in un formato che GymCoach non legge verranno saltati}}',
+        '{count, plural, one {# file in un formato che FPassos Treino non legge verrà saltato} other {# file in un formato che FPassos Treino non legge verranno saltati}}',
       tooLarge:
         '{count, plural, one {# file oltre i 5 MB verrà saltato} other {# file oltre i 5 MB verranno saltati}}',
       unreadableFiles:
@@ -252,7 +252,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPT e MCP',
     description:
-      'Collega un agente IA esterno ai tuoi dati di GymCoach. I token possono essere revocati in qualsiasi momento.',
+      'Collega un agente IA esterno ai tuoi dati di FPassos Treino. I token possono essere revocati in qualsiasi momento.',
     keyName: 'Nome della connessione',
     create: 'Crea connessione',
     created: 'Connessione MCP creata.',

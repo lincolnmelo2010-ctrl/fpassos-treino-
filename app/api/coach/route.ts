@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { localeForCookieHeader } from '@/i18n/config';
 import { db } from '@/lib/db';
 import { handleApiError, requireApiUserId } from '@/lib/api';
 import { rateLimit } from '@/lib/rate-limit';
@@ -15,7 +16,7 @@ import { isoWeekStart } from '@/lib/stats';
 const COACH_PER_MINUTE = 3;
 const COACH_PER_DAY = 20;
 
-export async function POST() {
+export async function POST(req: Request) {
   try {
     const userId = await requireApiUserId();
 
@@ -29,7 +30,7 @@ export async function POST() {
     }
 
     const payload = await buildCoachPayload(userId);
-    const { markdown, modelUsed, promptText } = await callCoach(payload);
+    const { markdown, modelUsed, promptText } = await callCoach(payload, localeForCookieHeader(req.headers.get("cookie")));
 
     const now = new Date();
     const weekStart = isoWeekStart(now);

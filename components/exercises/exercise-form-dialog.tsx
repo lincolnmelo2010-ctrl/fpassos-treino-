@@ -2,8 +2,11 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { getExerciseDisplayName } from '@/i18n/exercise-names';
+import { getExerciseNotesDisplay } from '@/i18n/exercise-notes';
 import { useForm } from 'react-hook-form';
+import { validationMessage } from '@/i18n/validation-errors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import type { Exercise } from '@/lib/prisma-client';
@@ -58,6 +61,7 @@ const DEFAULT_VALUES: ExerciseInput = {
 };
 
 export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props) {
+  const locale = useLocale();
   const t = useTranslations('exercises');
   const common = useTranslations('common');
   const router = useRouter();
@@ -70,11 +74,11 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
     if (open) {
       if (mode === 'edit' && exercise) {
         form.reset({
-          name: exercise.name,
+          name: getExerciseDisplayName(exercise.name, locale),
           muscleGroup: exercise.muscleGroup,
           category: exercise.category,
           defaultRestSec: exercise.defaultRestSec,
-          notes: exercise.notes ?? '',
+          notes: getExerciseNotesDisplay(exercise.notes ?? '', locale),
           usesBodyweight: exercise.usesBodyweight,
           equipmentType: exercise.equipmentType,
         });
@@ -82,15 +86,17 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
         form.reset(DEFAULT_VALUES);
       }
     }
-  }, [open, mode, exercise, form]);
+  }, [open, mode, exercise, form, locale]);
 
   async function onSubmit(values: ExerciseInput) {
     const url = mode === 'edit' && exercise ? `/api/exercises/${exercise.id}` : '/api/exercises';
     const method = mode === 'edit' ? 'PUT' : 'POST';
+    const originalName = mode === 'edit' && exercise && values.name === getExerciseDisplayName(exercise.name, locale) ? exercise.name : values.name;
+    const originalNotes = mode === 'edit' && exercise && values.notes === getExerciseNotesDisplay(exercise.notes ?? '', locale) ? exercise.notes : values.notes;
     const res = await fetch(url, {
       method,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...values, notes: values.notes || null }),
+      body: JSON.stringify({ ...values, name: originalName, notes: originalNotes || null }),
     });
     if (!res.ok) {
       toast.error(t('saveError'));
@@ -114,7 +120,7 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
             <Label htmlFor="name">{common('fields.name')}</Label>
             <Input id="name" {...form.register('name')} />
             {form.formState.errors.name && (
-              <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.name.message, locale)}</p>
             )}
           </div>
 
@@ -193,7 +199,7 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
             />
             {form.formState.errors.defaultRestSec && (
               <p className="text-sm text-destructive">
-                {form.formState.errors.defaultRestSec.message}
+                {validationMessage(form.formState.errors.defaultRestSec.message, locale)}
               </p>
             )}
           </div>

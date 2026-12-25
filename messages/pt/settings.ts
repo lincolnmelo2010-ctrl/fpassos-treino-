@@ -57,7 +57,7 @@ export const settings = {
   profile: {
     title: 'Perfil',
     description:
-      'Seu perfil personaliza o coach com IA. O peso corporal também é usado para calcular a tonelagem efetiva dos exercícios com peso corporal; alterá-lo recalcula o histórico.',
+      'Seu perfil personaliza o treinador com IA. O peso corporal também é usado para calcular a tonelagem efetiva dos exercícios com peso corporal; alterá-lo recalcula o histórico.',
     displayName: 'Nome de exibição',
     namePlaceholder: 'Seu nome',
     bodyweight: 'Peso corporal',
@@ -112,7 +112,7 @@ export const settings = {
     importError: 'A importação falhou.',
     confirmTitle: 'Confirmar a importação',
     confirmDescription:
-      'O arquivo {file} vai substituir todos os seus dados atuais (programas, sessões, séries, metas, histórico de peso corporal, registros de prontidão, conversas com o coach). Esta ação não pode ser desfeita.',
+      'O arquivo {file} vai substituir todos os seus dados atuais (programas, sessões, séries, metas, histórico de peso corporal, registros de prontidão, conversas com o treinador). Esta ação não pode ser desfeita.',
     replace: 'Sim, substituir',
   },
   imports: {
@@ -183,7 +183,7 @@ export const settings = {
         'Traga seus treinos de cardio do Apple Saúde: {hint}. Confira a prévia aqui e confirme.',
       chooseFile: 'Escolher export.zip',
       privacy:
-        'A exportação é lida neste dispositivo, seja qual for o tamanho: apenas os resumos dos treinos (tipo, data, duração, distância, frequência cardíaca) são enviados ao seu servidor GymCoach. Os treinos de força são ignorados, e os que já estão no seu histórico não são importados duas vezes.',
+        'A exportação é lida neste dispositivo, seja qual for o tamanho: apenas os resumos dos treinos (tipo, data, duração, distância, frequência cardíaca) são enviados ao seu servidor FPassos Treino. Os treinos de força são ignorados, e os que já estão no seu histórico não são importados duas vezes.',
       reading: 'Lendo a exportação: {read} de {total} MB',
       sending: 'Enviando o lote {done} de {total}',
       waiting: 'Limite de importação atingido, continuando em {seconds} s',
@@ -218,7 +218,7 @@ export const settings = {
         'Traga suas atividades do Strava: {hint}. Confira a prévia aqui e depois confirme.',
       chooseFile: 'Escolher o arquivo do Strava',
       privacy:
-        'O arquivo é descompactado neste dispositivo: apenas os arquivos de atividade (FIT, GPX, TCX) são enviados ao seu servidor GymCoach; as fotos e todo o resto nunca são lidos. As importações são limitadas a 10 solicitações por minuto, então um histórico longo leva um tempo: mantenha esta aba aberta. As atividades que já estão no seu histórico não são importadas duas vezes.',
+        'O arquivo é descompactado neste dispositivo: apenas os arquivos de atividade (FIT, GPX, TCX) são enviados ao seu servidor FPassos Treino; as fotos e todo o resto nunca são lidos. As importações são limitadas a 10 solicitações por minuto, então um histórico longo leva um tempo: mantenha esta aba aberta. As atividades que já estão no seu histórico não são importadas duas vezes.',
       checking:
         'Verificando o arquivo: {read} de {total} MB, {count, plural, one {# atividade verificada} other {# atividades verificadas}}',
       importing:
@@ -241,7 +241,7 @@ export const settings = {
       withoutFile:
         '{count, plural, one {# atividade sem arquivo (inserida à mão no Strava) será ignorada} other {# atividades sem arquivo (inseridas à mão no Strava) serão ignoradas}}',
       unsupported:
-        '{count, plural, one {# arquivo em um formato que o GymCoach não lê será ignorado} other {# arquivos em um formato que o GymCoach não lê serão ignorados}}',
+        '{count, plural, one {# arquivo em um formato que o FPassos Treino não lê será ignorado} other {# arquivos em um formato que o FPassos Treino não lê serão ignorados}}',
       tooLarge:
         '{count, plural, one {# arquivo com mais de 5 MB será ignorado} other {# arquivos com mais de 5 MB serão ignorados}}',
       unreadableFiles:
@@ -254,7 +254,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPT e MCP',
     description:
-      'Conecte um agente de IA externo aos seus dados do GymCoach. Os tokens podem ser revogados a qualquer momento.',
+      'Conecte um agente de IA externo aos seus dados do FPassos Treino. Os tokens podem ser revogados a qualquer momento.',
     keyName: 'Nome da conexão',
     create: 'Criar conexão',
     created: 'Conexão MCP criada.',
@@ -281,7 +281,7 @@ export const settings = {
       sessionsWrite: {
         name: 'Histórico de treinos',
         description:
-          'Registrar treinos passados com seus exercícios e séries. Sessões salvas nunca são alteradas nem excluídas. As séries registradas contam para seus recordes, metas e conselhos do coach.',
+          'Registrar treinos passados com seus exercícios e séries. Sessões salvas nunca são alteradas nem excluídas. As séries registradas contam para seus recordes, metas e conselhos do treinador.',
       },
     },
     readyTitle: 'A URL do conector do ChatGPT está pronta',

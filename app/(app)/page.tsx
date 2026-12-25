@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { Dumbbell, Play, AlertCircle, Lightbulb } from 'lucide-react';
+import { Play, AlertCircle, Lightbulb } from 'lucide-react';
+import Image from 'next/image';
+import { BRAND_NAME } from '@/lib/brand';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
@@ -53,13 +55,24 @@ export default async function DashboardPage() {
   return (
     <main className="flex-1 px-4 py-6">
       <div className="mx-auto flex max-w-2xl flex-col gap-6">
-        <div className="flex items-center gap-3">
-          <Dumbbell className="size-8" />
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight">GymCoach</h1>
-            <p className="text-xs text-muted-foreground">{session.email}</p>
+        <section className="relative isolate flex min-h-36 overflow-hidden rounded-xl border border-[#b98a12]/40 bg-[#080a0d] text-white shadow-lg sm:min-h-48">
+          <div className="absolute inset-y-0 right-0 -z-20 w-[60%]">
+            <Image
+              src="/icons/fpassos/felipe.webp"
+              fill
+              unoptimized
+              alt=""
+              sizes="(min-width: 640px) 405px, 60vw"
+              className="object-cover object-[center_38%]"
+            />
           </div>
-        </div>
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#080a0d] via-[#080a0d]/85 to-[#080a0d]/10" />
+          <div className="flex w-[65%] min-w-0 flex-col justify-center gap-2 px-5 py-6 sm:px-7">
+            <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{BRAND_NAME}</h1>
+            <div className="h-1 w-20 rounded-full bg-gradient-to-r from-[#1675ff] to-[#ffc400]" aria-hidden="true" />
+            <p className="break-words text-xs text-zinc-200 sm:text-sm">{session.email}</p>
+          </div>
+        </section>
 
         {insight && (
           <Link href={insight.href} className="block">

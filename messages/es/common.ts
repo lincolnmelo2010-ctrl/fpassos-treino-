@@ -69,7 +69,7 @@ export const common = {
   language: {
     label: 'Idioma',
     change: 'Cambiar idioma',
-    description: 'Elige el idioma de la interfaz de GymCoach.',
+    description: 'Elige el idioma de la interfaz de FPassos Treino.',
     english: 'Inglés',
     french: 'Francés',
     russian: 'Ruso',
@@ -103,7 +103,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Series que no se pudieron enviar',
     unsentDescription:
-      'Hay series guardadas en este dispositivo que no se pudieron enviar ({count}): su entrenamiento no se encontró en tu cuenta. Si otra persona usa GymCoach en este dispositivo, puede que sean suyas y se enviarán cuando inicie sesión. Descártalas solo si nadie las necesita.',
+      'Hay series guardadas en este dispositivo que no se pudieron enviar ({count}): su entrenamiento no se encontró en tu cuenta. Si otra persona usa FPassos Treino en este dispositivo, puede que sean suyas y se enviarán cuando inicie sesión. Descártalas solo si nadie las necesita.',
     unsentKeep: 'Conservar',
     unsentDiscard: 'Descartar',
     unsentDiscardError: 'No se pudieron descartar las series. Inténtalo de nuevo.',

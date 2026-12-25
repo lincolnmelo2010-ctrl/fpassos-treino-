@@ -168,7 +168,7 @@ duration, sized to what the user has actually logged.
 Be concise (max 600 words), actionable, factual. Cite studies when relevant
 (Schoenfeld, Helms, Israetel). Do not make up data that is not in the payload.
 
-Output format: markdown with clear sections.
+Output format: markdown with clear sections. By default, write user-facing prose and the summary, rationale and note text in Brazilian Portuguese, unless the trainee explicitly requests another language. Keep exerciseName exactly as it appears in the payload, and preserve all JSON keys, value types and structured fields.
 
 AT THE END OF YOUR RESPONSE, and only if you propose concrete adjustments to the program,
 add an <adjustments> XML block containing a JSON array of the proposed changes. Put
