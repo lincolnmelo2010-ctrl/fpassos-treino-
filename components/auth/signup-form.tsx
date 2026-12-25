@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -23,6 +23,7 @@ import { scrubCredentialsFromAddressBar } from '@/lib/credential-url';
 type FormValues = { displayName: string; email: string; password: string };
 
 export function SignupForm() {
+  const locale = useLocale();
   const t = useTranslations('auth');
   const common = useTranslations('common');
   const router = useRouter();
@@ -35,11 +36,11 @@ export function SignupForm() {
   const schema = useMemo(
     () =>
       z.object({
-        displayName: z.string().trim().min(1, t('validation.nameRequired')).max(80),
+        displayName: z.string().trim().min(1, t('validation.nameRequired')).max(80, locale === 'pt' ? 'Use no máximo 80 caracteres.' : undefined),
         email: z.string().email(t('validation.invalidEmail')),
         password: z.string().min(8, t('validation.passwordMin')),
       }),
-    [t],
+    [t, locale],
   );
 
   const {

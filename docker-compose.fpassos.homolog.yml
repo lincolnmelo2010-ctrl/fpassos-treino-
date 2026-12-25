@@ -1,0 +1,44 @@
+# Ambiente exclusivo de homologação local. Não publica o site nem usa
+# a imagem original do GymCoach. Sem chave de IA e sem banco de produção.
+name: fpassos-treino-homologacao
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fpassos_homolog
+      POSTGRES_DB: fpassos_homolog
+      POSTGRES_PASSWORD: ${FPASSOS_HOMOLOG_DB_PASSWORD:?defina FPASSOS_HOMOLOG_DB_PASSWORD}
+    volumes:
+      - homolog-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U fpassos_homolog -d fpassos_homolog']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_DEMO_MODE: 'false'
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://fpassos_homolog:${FPASSOS_HOMOLOG_DB_PASSWORD:?defina FPASSOS_HOMOLOG_DB_PASSWORD}@db:5432/fpassos_homolog
+      JWT_SECRET: ${FPASSOS_HOMOLOG_JWT_SECRET:?defina FPASSOS_HOMOLOG_JWT_SECRET}
+      # Exclusivamente em HTTP local. Nunca usar false em produção.
+      SESSION_COOKIE_SECURE: 'false'
+      # Respostas de demonstração: não consome API paga.
+      LLM_PROVIDER: demo
+      UPLOADS_DIR: /app/uploads
+    volumes:
+      - homolog-uploads:/app/uploads
+    ports:
+      - '127.0.0.1:${FPASSOS_HOMOLOG_PORT:-3032}:3000'
+
+volumes:
+  homolog-db:
+  homolog-uploads:

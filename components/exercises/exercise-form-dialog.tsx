@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { getExerciseDisplayName } from '@/i18n/exercise-names';
 import { getExerciseNotesDisplay } from '@/i18n/exercise-notes';
 import { useForm } from 'react-hook-form';
+import { validationMessage } from '@/i18n/validation-errors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import type { Exercise } from '@/lib/prisma-client';
@@ -119,7 +120,7 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
             <Label htmlFor="name">{common('fields.name')}</Label>
             <Input id="name" {...form.register('name')} />
             {form.formState.errors.name && (
-              <p className="text-sm text-destructive">{form.formState.errors.name.message}</p>
+              <p className="text-sm text-destructive">{validationMessage(form.formState.errors.name.message, locale)}</p>
             )}
           </div>
 
@@ -198,7 +199,7 @@ export function ExerciseFormDialog({ open, onOpenChange, mode, exercise }: Props
             />
             {form.formState.errors.defaultRestSec && (
               <p className="text-sm text-destructive">
-                {form.formState.errors.defaultRestSec.message}
+                {validationMessage(form.formState.errors.defaultRestSec.message, locale)}
               </p>
             )}
           </div>
