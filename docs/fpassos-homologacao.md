@@ -48,9 +48,23 @@ O PostgreSQL não publica porta no host. O modo de IA `demo` é obrigatório nes
 - [ ] Gerar um programa e uma sessão de hoje em modo demonstrativo; conferir resumo e chat.
 - [ ] Conferir a saúde do banco e ausência de acesso ao ambiente de produção.
 
-Os testes automatizados de navegador estão em `tests/e2e/fpassos-brand.spec.ts` e `tests/e2e/fpassos-homologacao.spec.ts`. A configuração original do Playwright usa um banco de testes próprio; não aponte testes destrutivos para o banco de homologação ou produção. O fluxo nativo de integração usa `docker-compose.test.yml` e `npm run test:integration`.
+Os testes automatizados de navegador estão em `tests/e2e/fpassos-brand.spec.ts`, `tests/e2e/fpassos-homologacao.spec.ts` e `tests/e2e/fpassos-pwa.spec.ts`. Este último verifica o manifesto, o service worker ativo, o registro offline de uma série, a fila persistida após recarregar e o envio único quando a rede volta. A configuração original do Playwright usa um banco de testes próprio; não aponte testes destrutivos para o banco de homologação ou produção. O fluxo nativo de integração usa `docker-compose.test.yml` e `npm run test:integration`.
 
-## 4. Parar com segurança
+## 4. Homologação privada no celular (requer um host autorizado)
+
+O endereço local `127.0.0.1:3032` só funciona no próprio computador que executa o aplicativo. Para abrir no celular e instalar como PWA é necessário um endereço HTTPS confiável e acessível ao aparelho. Mantenha o teste privado, com dados fictícios; não publique a porta do aplicativo ou do banco na internet.
+
+Foi preparado um override opcional que mantém o bind local, mas ativa cookies seguros para uso atrás de um proxy HTTPS privado no mesmo host. Antes de executar qualquer comando, confirme que o host foi autorizado, que o túnel/proxy não interfere em serviços existentes e que o hostname privado escolhido encaminha somente para o ambiente de homologação.
+
+```bash
+docker compose -p fpassos-treino-homologacao --env-file .env.homologacao.local -f docker-compose.fpassos.homolog.yml -f docker-compose.fpassos.homolog.https.yml config --quiet
+```
+
+Este comando somente valida a configuração; não inicia o serviço nem abre acesso remoto. Quando houver autorização para a implantação, use as mesmas opções com `up -d --build`. O proxy HTTPS deve preservar o host de destino e o protocolo externo nos cabeçalhos encaminhados, sem confiar em cabeçalhos enviados pelo cliente. Não use este override para uma instalação HTTP simples: os cookies seguros requerem HTTPS.
+
+No celular, acesse o endereço HTTPS privado fornecido pelo operador, faça login e use a opção do navegador **Adicionar à tela inicial / Instalar aplicativo**, quando disponível. Confira se a marca FPAssos aparece no ícone, se o painel abre em português e se o registro de uma série sem internet é sincronizado ao reconectar. A interface é uma PWA, não um APK ou aplicativo distribuído pela loja de aplicativos.
+
+## 5. Parar com segurança
 
 ```bash
 docker compose -p fpassos-treino-homologacao --env-file .env.homologacao.local -f docker-compose.fpassos.homolog.yml stop
@@ -58,6 +72,19 @@ docker compose -p fpassos-treino-homologacao --env-file .env.homologacao.local -
 
 Isso mantém os volumes e os dados de teste. Para retomar, use `up -d` com as mesmas opções. Não execute `down -v`, `prune`, nem troque credenciais de um banco existente.
 
-## 5. Antes de produção
+## 6. Antes de produção
 
 A homologação é separada da publicação. Confirme os testes do PostgreSQL nativo e, se desejar IA real, escolha e configure o provedor numa etapa autorizada, com consentimento sobre dados de treino e orçamento. Não use as credenciais, volumes ou configuração HTTP deste ambiente em produção. A versão principal e o site FPAssos Suplementos não são alterados por este roteiro.
+
+## Evidência de homologação nativa — 25/12/2026
+
+Validação do código de aplicação no commit `30f99ad0c73098bda213c21e9cad206fe1d7ad76`:
+
+- PostgreSQL **16.16 nativo**, executado sem privilégios, em dois bancos descartáveis e somente no loopback. Binários fornecidos pelo pacote `@embedded-postgres/linux-x64@16.16.0-beta.19`, cuja integridade SHA-512 foi conferida. O pacote de laboratório não foi adicionado às dependências do aplicativo.
+- Prisma `migrate deploy`: 43 migrações originais aplicadas nos dois bancos.
+- `tests/integration/register-route.test.ts`: 6/6 aprovados; os dois casos de violação de unicidade que falharam na simulação PGlite passaram no PostgreSQL nativo.
+- Demais testes de integração: 74 arquivos, 965/965 testes aprovados; total de **75 arquivos e 971 testes aprovados**.
+- Runtime standalone do Next.js com arquivos estáticos e públicos, conectado ao segundo PostgreSQL nativo: saúde OK. Cinco testes FPassos no Chromium real aprovados, incluindo viewport móvel, cadastro e login, marca e idioma, treino/histórico, geração e chat demo, e fila offline com persistência após recarga e sincronização sem duplicação.
+- Limites: o Docker/Compose não está instalado no executor, portanto a imagem de contêiner ainda não foi executada; a versão standalone foi testada diretamente. O teste móvel usa navegador emulado, não aparelho físico. Não foi usado provedor de IA real, servidor externo nem dados reais. Nenhuma publicação, alteração de DNS ou acesso ao site de suplementos.
+
+Antes de publicar, valide o Compose no host de destino, o endereço HTTPS, o acesso por aparelho real e o provedor de IA escolhido, se houver.
