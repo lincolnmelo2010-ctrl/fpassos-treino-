@@ -1,0 +1,22 @@
+{
+  "name": "FPassos Treino — prévia privada",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "dockerDashComposeVersion": "v2"
+    }
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [3032],
+  "portsAttributes": {
+    "3032": {
+      "label": "FPassos Treino (PRÉVIA PRIVADA)",
+      "onAutoForward": "notify",
+      "protocol": "http"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postStartCommand": "bash scripts/fpassos-codespaces-preview.sh start"
+}
