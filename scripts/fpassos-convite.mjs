@@ -30,6 +30,17 @@ export function createGate(cfg,backend=3032) {
       try {path=decodeURIComponent(new URL(req.url,cfg.origin).pathname).toLowerCase();} catch {return reply(res,400,'Endereço inválido.');}
       if(!['GET','HEAD','POST','PUT','PATCH','DELETE','OPTIONS'].includes(req.method)) return reply(res,405,'Método não permitido.');
       if(!['GET','HEAD','OPTIONS'].includes(req.method) && req.headers.origin!==cfg.origin) return reply(res,403,'Origem não permitida.');
+      // Convite por link opaco, sem digitar senha. Só GET, com expiração
+      // idêntica à do convite e sem encaminhar a chave ao aplicativo.
+      const prefix=GATE+'/';
+      if(path.startsWith(prefix)){
+        if(req.method!=='GET') return reply(res,405,'Método não permitido.');
+        if(Date.now()-windowStart>60000){attempts=0;windowStart=Date.now();}
+        if(++attempts>20) return reply(res,429,'Aguarde um minuto para tentar novamente.');
+        const token=new URL(req.url,cfg.origin).pathname.slice(prefix.length);
+        if(!cfg.invite||!/^[A-Za-z0-9_-]{24}$/.test(token)||!equals(token,cfg.invite)) return reply(res,401,page('Convite inválido.'));
+        return reply(res,303,'',{'Location':'/login','Set-Cookie':COOKIE+'='+cfg.session+'; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age='+Math.max(1,Math.floor((cfg.expires-Date.now())/1000))});
+      }
       if(path===GATE && req.method==='POST'){
         if(Date.now()-windowStart>60000){attempts=0;windowStart=Date.now();}
         if(++attempts>20) return reply(res,429,'Aguarde um minuto para tentar novamente.');
@@ -48,6 +59,7 @@ export function createGate(cfg,backend=3032) {
       const allowed=new Set(['accept','accept-language','accept-encoding','content-type','content-length','user-agent','range','origin','referer','rsc','next-router-state-tree','next-router-prefetch','next-router-segment-prefetch','next-url','next-action','sec-fetch-site','sec-fetch-mode','sec-fetch-dest']);
       const headers={};
       for(const [k,v] of Object.entries(req.headers)) if(allowed.has(k)&&v!==undefined) headers[k]=v;
+      if(headers.referer && String(headers.referer).includes(GATE)) delete headers.referer;
       const origin=new URL(cfg.origin);
       Object.assign(headers,{host:origin.host,'x-forwarded-host':origin.host,'x-forwarded-proto':'https','x-forwarded-port':'443'});
       headers.cookie=cookieParts(req).filter(x=>!x.startsWith(COOKIE+'=')).join('; ');
@@ -127,7 +139,7 @@ async function cli(){
       if(!health.ok||(await health.json()).status!=='ok')fail('Prévia original indisponível.');
       // Não substituir um serviço que já esteja usando a porta.
       await new Promise((ok,bad)=>{const s=http.createServer();s.once('error',bad);s.listen(PORT,'127.0.0.1',()=>s.close(ok));});
-      const cfg={origin,password:secret(),session:secret(),expires:Date.now()+TTL};
+      const cfg={origin,password:secret(),session:secret(),invite:secret(),expires:Date.now()+TTL};
       writeFileSync(config,JSON.stringify(cfg),{mode:0o600});
       const child=spawn(process.execPath,[FILE,'serve'],{cwd:process.cwd(),detached:true,stdio:'ignore',env:process.env});
       if(!child.pid)fail('Falha ao iniciar acesso.');
@@ -139,6 +151,17 @@ async function cli(){
     console.log('Mantenha 3032 PRIVATE. Compartilhe apenas 3033 após confirmar a proteção externa.');
     console.log(origin+'/login');return;
   }
+  if(action==='link'){
+    if(!await probe())fail('Convite encerrado ou indisponível.');
+    const cfg=read();
+    if(!cfg.invite)fail('Reinicie apenas o convite para gerar o link direto.');
+    const r=await fetch('http://127.0.0.1:'+PORT+GATE+'/'+cfg.invite,{signal:AbortSignal.timeout(5000),redirect:'manual'});
+    if(r.status!==303||r.headers.get('location')!=='/login'||!(r.headers.get('set-cookie')||'').includes(COOKIE+'='+cfg.session))fail('Link direto não aprovado no teste local.');
+    console.log('LINK DIRETO PARA FELIPE — não precisa digitar a senha do convite:');
+    console.log(origin+GATE+'/'+cfg.invite);
+    console.log('Validade restante: '+Math.ceil((cfg.expires-Date.now())/60000)+' minutos. Só compartilhe com quem deseja convidar.');
+    return;
+  }
   if(action==='status'||action==='senha'){
     if(!await probe())fail('Convite encerrado ou indisponível.');
     const cfg=read();
@@ -147,6 +170,6 @@ async function cli(){
     if(action==='senha') console.log('Senha do convite: '+cfg.password+'\nNão envie print desta senha; compartilhe somente com Felipe.');
     return;
   }
-  fail('Use start, status, senha ou stop.');
+  fail('Use start, status, senha, link ou stop.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===FILE)cli().catch(()=>fail('Falha ao executar convite. Nenhuma publicação automática foi realizada.'));
