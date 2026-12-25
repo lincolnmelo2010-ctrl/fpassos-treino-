@@ -90,7 +90,7 @@ function jsonReq(path: string, body: unknown): Request {
 }
 
 const routes: [string, (exerciseId: string) => Promise<Response>][] = [
-  ['POST /api/coach', () => requestDebrief()],
+  ['POST /api/coach', () => requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }))],
   [
     'POST /api/coach/chat',
     () => postChat(jsonReq('/api/coach/chat', { message: 'How do I break a plateau?' })),
@@ -171,7 +171,7 @@ describe('failure side effects', () => {
   it('stores no debrief when the provider refuses the call', async () => {
     const { user } = await seed();
     stubProvider(() => new Response(UPSTREAM_401, { status: 401 }));
-    await requestDebrief();
+    await requestDebrief(new Request("http://test.local/api/coach", { method: "POST" }));
     expect(await db.coachSession.count({ where: { userId: user.id } })).toBe(0);
   });
 

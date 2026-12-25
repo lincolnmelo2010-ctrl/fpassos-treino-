@@ -1079,12 +1079,13 @@ export interface CoachCompletion {
 // Builds the prompt and delegates to the active LLM provider (selected via
 // LLM_PROVIDER). Provider errors surface as LlmError,
 // which the API route maps to an HTTP status.
-export async function callCoach(payload: CoachPayload): Promise<CoachCompletion> {
+export async function callCoach(payload: CoachPayload, locale?: string): Promise<CoachCompletion> {
   const provider = getLlmProvider();
   const userMessage = JSON.stringify(payload, null, 2);
 
   const { text, modelUsed } = await provider.complete({
     system: COACH_SYSTEM_PROMPT,
+    ...(locale ? { locale } : {}),
     messages: [{ role: 'user', content: userMessage }],
     temperature: 0.4,
     maxTokens: 8000,

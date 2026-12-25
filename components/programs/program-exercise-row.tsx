@@ -1,5 +1,7 @@
 'use client';
 
+import { localizeTemplateNote } from '@/i18n/program-templates';
+
 import { useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
@@ -223,7 +225,7 @@ export function ProgramExerciseRow({
             </p>
             {programExercise.notes && (
               <p className="mt-2 line-clamp-2 text-xs text-muted-foreground">
-                {programExercise.notes}
+                {localizeTemplateNote(programExercise.notes, locale)}
               </p>
             )}
           </div>

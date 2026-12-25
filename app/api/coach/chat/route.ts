@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { localeForCookieHeader } from '@/i18n/config';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { ApiError, handleApiError, parseJsonBody, requireApiUserId } from '@/lib/api';
@@ -93,7 +94,7 @@ export async function POST(req: Request) {
     // stored. Stripping happens before the first chunk is awaited, so a
     // provider failure during the reasoning is still a JSON error.
     const chunks = stripLeadingReasoningStream(
-      provider.stream({ system, messages: llmMessages, maxTokens: 4096, temperature: 0.5 }),
+      provider.stream({ system, messages: llmMessages, maxTokens: 4096, temperature: 0.5, locale: localeForCookieHeader(req.headers.get("cookie")) }),
     )[Symbol.asyncIterator]();
     let first: IteratorResult<string>;
     try {

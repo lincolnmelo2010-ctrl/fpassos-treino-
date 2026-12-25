@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import { localizeProgramTemplate } from '@/i18n/program-templates';
 import { requireSession } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
 import { TemplatePicker } from '@/components/programs/template-picker';
@@ -10,6 +11,7 @@ export default async function TemplateProgramPage() {
   const t = await getTranslations('programs');
   const common = await getTranslations('common');
   await requireSession();
+  const locale = await getLocale();
 
   return (
     <main className="flex-1 px-4 py-6">
@@ -26,7 +28,7 @@ export default async function TemplateProgramPage() {
             {t('templateDescription')}
           </p>
         </div>
-        <TemplatePicker templates={programTemplates} />
+        <TemplatePicker templates={programTemplates.map((template) => localizeProgramTemplate(template, locale))} />
       </div>
     </main>
   );

@@ -5,6 +5,7 @@ import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { db } from '@/lib/db';
 import { requireSession } from '@/lib/auth';
 import { getExerciseDisplayName } from '@/i18n/exercise-names';
+import { getExerciseNotesDisplay } from '@/i18n/exercise-notes';
 import {
   equipmentTypeMessageKeys,
   exerciseCategoryMessageKeys,
@@ -81,7 +82,7 @@ export default async function ExerciseDetailPage({ params, searchParams }: Props
           <div className="flex items-start justify-between gap-3">
             <div>
               <h1 className="text-2xl font-bold">{displayName}</h1>
-              {displayName !== exercise.name && (
+              {locale !== 'pt' && displayName !== exercise.name && (
                 <p className="text-sm text-muted-foreground">{exercise.name}</p>
               )}
             </div>
@@ -131,7 +132,7 @@ export default async function ExerciseDetailPage({ params, searchParams }: Props
           </dl>
           {exercise.notes && (
             <p className="whitespace-pre-line rounded-md bg-muted/40 p-3 text-sm text-muted-foreground">
-              {exercise.notes}
+              {getExerciseNotesDisplay(exercise.notes, locale)}
             </p>
           )}
         </section>

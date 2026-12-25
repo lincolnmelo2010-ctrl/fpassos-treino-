@@ -35,3 +35,11 @@ export const localeLabels: Record<Locale, string> = {
   tr: 'Türkçe',
   'zh-CN': '简体中文',
 };
+
+// HTTP API handlers receive the same language preference as the UI. This does
+// not change any API input/output field or the authentication cookie.
+export function localeForCookieHeader(header: string | null): Locale {
+  const value = header?.split(';').map((piece) => piece.trim())
+    .find((piece) => piece.startsWith(localeCookieName + '='))?.slice(localeCookieName.length + 1);
+  return isLocale(value) ? value : defaultLocale;
+}

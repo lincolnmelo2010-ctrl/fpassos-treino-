@@ -46,6 +46,7 @@ export async function generateProgram(userId: string, goal: string): Promise<Gen
 export async function generateProgramDraft(
   userId: string,
   goal: string,
+  locale?: string,
 ): Promise<GeneratedProgramDraft> {
   const provider = getLlmProvider();
 
@@ -82,6 +83,7 @@ export async function generateProgramDraft(
 
   const { text } = await provider.complete({
     system: PROGRAM_GEN_SYSTEM_PROMPT,
+    ...(locale ? { locale } : {}),
     messages: [{ role: 'user', content: userMessage }],
     maxTokens: 8000,
   });

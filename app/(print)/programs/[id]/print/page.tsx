@@ -8,6 +8,7 @@ import { formatEffort } from '@/lib/effort';
 import { cardioDistanceUnit } from '@/lib/cardio';
 import { getExerciseDisplayName } from '@/i18n/exercise-names';
 import { getTrainingDisplayName } from '@/i18n/training-names';
+import { localizeTemplateNote } from '@/i18n/program-templates';
 import { programDisplayName } from '@/lib/generated-sessions';
 import { PrintSheet, type PrintSheetLabels } from '@/components/programs/print-sheet';
 import { PrintSheetToolbar } from '@/components/programs/print-sheet-toolbar';
@@ -100,7 +101,7 @@ export default async function ProgramPrintPage(props: Props) {
             workout={{
               id: workout.id,
               name: getTrainingDisplayName(workout.name, locale),
-              exercises: workout.exercises,
+              exercises: workout.exercises.map((exercise) => ({ ...exercise, notes: exercise.notes ? localizeTemplateNote(exercise.notes, locale) : exercise.notes })),
             }}
             labels={labels}
             exerciseName={(name) => getExerciseDisplayName(name, locale)}

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { getExerciseNotesDisplay } from '@/i18n/exercise-notes';
 import { ChevronDown, Plus, Pencil, Search, Star } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Exercise, MuscleGroup } from '@/lib/prisma-client';
@@ -382,6 +383,7 @@ function ExerciseRow({
   starRef: (node: HTMLButtonElement | null) => void;
 }) {
   const t = useTranslations('exercises');
+  const locale = useLocale();
   const exerciseName = useExerciseName();
   const displayName = exerciseName(exercise.name);
 
@@ -416,7 +418,7 @@ function ExerciseRow({
             </span>
           </div>
           {exercise.notes && (
-            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{exercise.notes}</p>
+            <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{getExerciseNotesDisplay(exercise.notes, locale)}</p>
           )}
         </div>
         <div className="-mb-2 -mr-2 -mt-4 flex w-full shrink-0 items-center justify-end sm:-mt-2 sm:w-auto">

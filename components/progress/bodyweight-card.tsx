@@ -145,7 +145,7 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
   async function addEntry() {
     const weight = parseFloat(weightField);
     if (!Number.isFinite(weight) || weight <= 0) {
-      toast.error('Enter a positive bodyweight.');
+      toast.error(locale === 'pt' ? 'Informe um peso corporal positivo.' : 'Enter a positive bodyweight.');
       return;
     }
     setBusy(true);
@@ -157,10 +157,10 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        toast.error(data?.error ?? 'Could not log the bodyweight.');
+        toast.error(locale === 'pt' ? 'Não foi possível registrar o peso corporal.' : data?.error ?? 'Could not log the bodyweight.');
         return;
       }
-      toast.success('Bodyweight logged.');
+      toast.success(locale === 'pt' ? 'Peso corporal registrado.' : 'Bodyweight logged.');
       setWeightField('');
       router.refresh();
     } finally {
@@ -174,10 +174,10 @@ export function BodyweightCard({ entries, unit, goalKg = null, listLimit = 5 }: 
       const res = await fetch(`/api/bodyweight/${id}`, { method: 'DELETE' });
       if (!res.ok) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;
-        toast.error(data?.error ?? 'Could not delete the entry.');
+        toast.error(locale === 'pt' ? 'Não foi possível excluir o registro.' : data?.error ?? 'Could not delete the entry.');
         return;
       }
-      toast.success('Entry deleted.');
+      toast.success(locale === 'pt' ? 'Registro excluído.' : 'Entry deleted.');
       router.refresh();
     } finally {
       setBusy(false);
