@@ -28,7 +28,7 @@ export const session = {
   planToday: {
     title: 'Planejar minha sessão de hoje',
     description:
-      'O coach prepara uma sessão a partir dos músculos recuperados, do tempo que você tem e do equipamento da academia selecionada. Revise e depois comece: ela é salva no seu programa de sessões geradas.',
+      'O treinador prepara uma sessão a partir dos músculos recuperados, do tempo que você tem e do equipamento da academia selecionada. Revise e depois comece: ela é salva no seu programa de sessões geradas.',
     minutes: 'Tempo disponível',
     minutesOption: '{minutes} min',
     focus: 'Foco',
@@ -54,7 +54,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# valor ajustado} other {# valores ajustados}} aos intervalos permitidos',
     adjustedDescription:
-      'A IA devolveu valores que o GymCoach não aceita. Cada um foi movido para o valor permitido mais próximo, nunca para uma prescrição mais pesada.',
+      'A IA devolveu valores que o FPassos Treino não aceita. Cada um foi movido para o valor permitido mais próximo, nunca para uma prescrição mais pesada.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym:
       'Um exercício desta sessão não está mais disponível nesta academia. Gere outra sessão.',
@@ -70,7 +70,7 @@ export const session = {
   superset: 'Superset {label}',
   deloadWeek: 'Semana de deload',
   quit: 'Sair sem concluir',
-  askCoach: 'Perguntar ao coach',
+  askCoach: 'Perguntar ao treinador',
   previous: 'Anterior',
   next: 'Próximo',
   finish: 'Concluir',
@@ -126,7 +126,7 @@ export const session = {
     open: 'Registro de prontidão (opcional)',
     update: 'Atualizar o registro de prontidão',
     title: 'Como está sua recuperação?',
-    description: 'Opcional. Avalie de 1 (baixo) a 5 (alto); o coach usa isso para autorregular.',
+    description: 'Opcional. Avalie de 1 (baixo) a 5 (alto); o treinador usa isso para autorregular.',
     overall: 'Prontidão geral',
     sleep: 'Qualidade do sono',
     details: 'Adicionar dor muscular / nota (opcional)',
@@ -134,10 +134,10 @@ export const session = {
     sorenessDescription:
       'Avalie só os grupos musculares doloridos (1 descansado, 5 muito dolorido). Toque na mesma nota de novo para desmarcá-la.',
     note: 'Nota',
-    notePlaceholder: 'Algo que o coach precise saber (opcional).',
+    notePlaceholder: 'Algo que o treinador precise saber (opcional).',
     rateBoth: 'Avalie primeiro a prontidão e o sono.',
     invalid: 'Os dados do registro são inválidos.',
-    saved: 'Registro salvo. O coach vai levar isso em conta.',
+    saved: 'Registro salvo. O treinador vai levar isso em conta.',
     saveError: 'Não foi possível salvar o registro.',
     save: 'Salvar registro',
     skip: 'Pular',

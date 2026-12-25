@@ -67,7 +67,7 @@ export const common = {
   language: {
     label: 'Language',
     change: 'Change language',
-    description: 'Choose the language used by the GymCoach interface.',
+    description: 'Choose the language used by the FPassos Treino interface.',
     english: 'English',
     french: 'French',
     russian: 'Russian',
@@ -101,7 +101,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Sets that could not be sent',
     unsentDescription:
-      'Sets saved on this device could not be sent ({count}): their workout was not found in your account. If someone else uses GymCoach on this device, the sets may be theirs, and are sent when that person signs in. Discard them only if nobody needs them.',
+      'Sets saved on this device could not be sent ({count}): their workout was not found in your account. If someone else uses FPassos Treino on this device, the sets may be theirs, and are sent when that person signs in. Discard them only if nobody needs them.',
     unsentKeep: 'Keep',
     unsentDiscard: 'Discard',
     unsentDiscardError: 'Could not discard the sets. Please try again.',

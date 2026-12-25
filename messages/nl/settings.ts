@@ -184,7 +184,7 @@ export const settings = {
         'Haal je cardiotrainingen uit Apple Gezondheid: {hint}. Bekijk hier het voorbeeld en bevestig daarna.',
       chooseFile: 'Kies export.zip',
       privacy:
-        'De export wordt op dit apparaat gelezen, hoe groot hij ook is: alleen samenvattingen van trainingen (soort, datum, duur, afstand, hartslag) gaan naar je GymCoach-server. Krachttrainingen worden overgeslagen en trainingen die al in je geschiedenis staan, worden niet dubbel geïmporteerd.',
+        'De export wordt op dit apparaat gelezen, hoe groot hij ook is: alleen samenvattingen van trainingen (soort, datum, duur, afstand, hartslag) gaan naar je FPassos Treino-server. Krachttrainingen worden overgeslagen en trainingen die al in je geschiedenis staan, worden niet dubbel geïmporteerd.',
       reading: 'Export lezen: {read} van {total} MB',
       sending: 'Deel {done} van {total} verzenden',
       waiting: 'Importlimiet bereikt, verder over {seconds} s',
@@ -219,7 +219,7 @@ export const settings = {
         'Haal je activiteiten uit Strava: {hint}. Bekijk hier het voorbeeld en bevestig daarna.',
       chooseFile: 'Strava-archief kiezen',
       privacy:
-        'Het archief wordt op dit apparaat uitgepakt: alleen de activiteitsbestanden (FIT, GPX, TCX) gaan naar je GymCoach-server; foto’s en al het andere worden nooit gelezen. Imports zijn beperkt tot 10 verzoeken per minuut, dus een lange geschiedenis duurt even: houd dit tabblad open. Activiteiten die al in je geschiedenis staan, worden niet dubbel geïmporteerd.',
+        'Het archief wordt op dit apparaat uitgepakt: alleen de activiteitsbestanden (FIT, GPX, TCX) gaan naar je FPassos Treino-server; foto’s en al het andere worden nooit gelezen. Imports zijn beperkt tot 10 verzoeken per minuut, dus een lange geschiedenis duurt even: houd dit tabblad open. Activiteiten die al in je geschiedenis staan, worden niet dubbel geïmporteerd.',
       checking:
         'Archief controleren: {read} van {total} MB, {count, plural, one {# activiteit gecontroleerd} other {# activiteiten gecontroleerd}}',
       importing:
@@ -242,7 +242,7 @@ export const settings = {
       withoutFile:
         '{count, plural, one {# activiteit zonder bestand (met de hand ingevoerd op Strava) wordt overgeslagen} other {# activiteiten zonder bestand (met de hand ingevoerd op Strava) worden overgeslagen}}',
       unsupported:
-        '{count, plural, one {# bestand in een indeling die GymCoach niet leest, wordt overgeslagen} other {# bestanden in een indeling die GymCoach niet leest, worden overgeslagen}}',
+        '{count, plural, one {# bestand in een indeling die FPassos Treino niet leest, wordt overgeslagen} other {# bestanden in een indeling die FPassos Treino niet leest, worden overgeslagen}}',
       tooLarge:
         '{count, plural, one {# bestand groter dan 5 MB wordt overgeslagen} other {# bestanden groter dan 5 MB worden overgeslagen}}',
       unreadableFiles:
@@ -255,7 +255,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPT en MCP',
     description:
-      'Koppel een externe AI-agent aan je GymCoach-gegevens. Tokens kun je altijd intrekken.',
+      'Koppel een externe AI-agent aan je FPassos Treino-gegevens. Tokens kun je altijd intrekken.',
     keyName: 'Naam van de koppeling',
     create: 'Koppeling aanmaken',
     created: 'MCP-koppeling aangemaakt.',

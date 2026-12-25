@@ -53,7 +53,7 @@ export const session = {
     adjustedTitle:
       '{count, plural, one {# değer} other {# değer}} izin verilen aralıklara göre düzeltildi',
     adjustedDescription:
-      'Yapay zeka, GymCoach’un kabul etmediği değerler döndürdü. Her biri izin verilen en yakın değere çekildi, asla daha ağır bir reçeteye değil.',
+      'Yapay zeka, FPassos Treino’un kabul etmediği değerler döndürdü. Her biri izin verilen en yakın değere çekildi, asla daha ağır bir reçeteye değil.',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym: 'Bu seanstaki bir egzersiz artık bu salonda mevcut değil. Seansı yeniden oluştur.',
   },

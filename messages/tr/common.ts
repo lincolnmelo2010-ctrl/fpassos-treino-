@@ -68,7 +68,7 @@ export const common = {
   language: {
     label: 'Dil',
     change: 'Dili değiştir',
-    description: 'GymCoach arayüzünün dilini seç.',
+    description: 'FPassos Treino arayüzünün dilini seç.',
     english: 'İngilizce',
     french: 'Fransızca',
     russian: 'Rusça',
@@ -103,7 +103,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Gönderilemeyen setler',
     unsentDescription:
-      'Bu cihazda kaydedilen setler gönderilemedi ({count}): antrenmanları hesabında bulunamadı. Bu cihazda GymCoach kullanan başka biri varsa setler ona ait olabilir ve o kişi giriş yaptığında gönderilir. Yalnızca kimsenin ihtiyacı yoksa sil.',
+      'Bu cihazda kaydedilen setler gönderilemedi ({count}): antrenmanları hesabında bulunamadı. Bu cihazda FPassos Treino kullanan başka biri varsa setler ona ait olabilir ve o kişi giriş yaptığında gönderilir. Yalnızca kimsenin ihtiyacı yoksa sil.',
     unsentKeep: 'Sakla',
     unsentDiscard: 'Sil',
     unsentDiscardError: 'Setler silinemedi. Lütfen tekrar dene.',

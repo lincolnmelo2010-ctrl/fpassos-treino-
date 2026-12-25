@@ -68,7 +68,7 @@ export const common = {
   language: {
     label: 'Langue',
     change: 'Changer de langue',
-    description: 'Choisissez la langue de l’interface GymCoach.',
+    description: 'Choisissez la langue de l’interface FPassos Treino.',
     english: 'Anglais',
     french: 'Français',
     russian: 'Russe',
@@ -102,7 +102,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: "Séries qui n'ont pas pu être envoyées",
     unsentDescription:
-      "Des séries enregistrées sur cet appareil n'ont pas pu être envoyées ({count}) : leur séance est introuvable dans votre compte. Si quelqu'un d'autre utilise GymCoach sur cet appareil, elles sont peut-être les siennes et seront envoyées quand cette personne se connectera. Ne les supprimez que si personne n'en a besoin.",
+      "Des séries enregistrées sur cet appareil n'ont pas pu être envoyées ({count}) : leur séance est introuvable dans votre compte. Si quelqu'un d'autre utilise FPassos Treino sur cet appareil, elles sont peut-être les siennes et seront envoyées quand cette personne se connectera. Ne les supprimez que si personne n'en a besoin.",
     unsentKeep: 'Conserver',
     unsentDiscard: 'Supprimer',
     unsentDiscardError: 'Impossible de supprimer les séries. Veuillez réessayer.',

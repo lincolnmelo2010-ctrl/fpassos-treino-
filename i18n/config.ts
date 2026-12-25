@@ -14,7 +14,7 @@ export const locales = [
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = 'en';
+export const defaultLocale: Locale = 'pt';
 export const localeCookieName = 'gymcoach.locale';
 export const localeCookieMaxAge = 60 * 60 * 24 * 365;
 
@@ -28,7 +28,7 @@ export const localeLabels: Record<Locale, string> = {
   ru: 'Русский',
   de: 'Deutsch',
   es: 'Español',
-  pt: 'Português',
+  pt: 'Português (Brasil)',
   it: 'Italiano',
   nl: 'Nederlands',
   pl: 'Polski',

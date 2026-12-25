@@ -11,7 +11,7 @@ const FONT_FAMILY =
 
 const COLORS = {
   background: '#ffffff',
-  accent: '#2563eb',
+  accent: '#1458b8',
   text: '#18181b',
   muted: '#52525b',
   tile: '#f4f4f5',

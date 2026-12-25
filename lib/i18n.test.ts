@@ -1,7 +1,7 @@
 import { createTranslator } from 'next-intl';
 import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { describe, expect, it } from 'vitest';
-import { isLocale, locales, localeLabels } from '@/i18n/config';
+import { defaultLocale, isLocale, locales, localeLabels } from '@/i18n/config';
 import { loadMessages } from '@/i18n/messages';
 import englishMessages from '@/messages/en';
 import frenchMessages from '@/messages/fr';
@@ -107,6 +107,16 @@ function messageScenarios(elements: MessageFormatElement[], locale: string): Mes
 }
 
 describe('i18n configuration', () => {
+  it('defaults to Brazilian Portuguese without removing the language selector', async () => {
+    expect(defaultLocale).toBe('pt');
+    expect(isLocale('en')).toBe(true);
+    const messages = await loadMessages(defaultLocale);
+    expect(messages.auth.login.title).toBe('Entrar');
+    expect(messages.navigation.coach).toBe('Treinador');
+    expect(messages.navigation.settings).toBe('Configurações');
+    expect(messages.common.language.description).toContain('FPassos Treino');
+  });
+
   it.each(locales)(
     'loads the registered %s catalog and all newly combined language options',
     async (locale) => {

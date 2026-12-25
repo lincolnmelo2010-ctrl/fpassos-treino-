@@ -4,7 +4,7 @@ import { LanguageSelector } from '@/components/shared/language-selector';
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative min-h-screen">
-      <div className="absolute right-3 top-3 z-10">
+      <div className="absolute right-3 top-3 z-10 rounded-md bg-background/95 shadow-sm">
         <LanguageSelector showLabel />
       </div>
       {children}

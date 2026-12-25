@@ -179,7 +179,7 @@ export const programs = {
     adjustedTitle:
       '{count, plural, one {# valeur ajustée} other {# valeurs ajustées}} pour respecter les plages autorisées',
     adjustedDescription:
-      'L’IA a renvoyé des valeurs que GymCoach n’accepte pas. Chacune a été ramenée à la valeur autorisée la plus proche, jamais vers une prescription plus lourde. Vérifiez-les avant de créer le programme.',
+      'L’IA a renvoyé des valeurs que FPassos Treino n’accepte pas. Chacune a été ramenée à la valeur autorisée la plus proche, jamais vers une prescription plus lourde. Vérifiez-les avant de créer le programme.',
     adjustedItem: '{workout} / {exercise} - {field}: {received} → {used}',
   },
 } satisfies MessageShape<typeof english>;

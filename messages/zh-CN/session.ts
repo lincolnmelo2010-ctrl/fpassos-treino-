@@ -48,7 +48,7 @@ export const session = {
     exerciseSets: '{sets} x {min}-{max} 次',
     exerciseCardio: '{minutes} 分钟',
     adjustedTitle: '{count, plural, other {已调整 # 个数值}}以符合允许范围',
-    adjustedDescription: 'AI 返回了 GymCoach 不接受的数值。每个数值都已改为最接近的允许值，绝不会调成更重的处方。',
+    adjustedDescription: 'AI 返回了 FPassos Treino 不接受的数值。每个数值都已改为最接近的允许值，绝不会调成更重的处方。',
     adjustedItem: '{exercise} - {field}: {received} → {used}',
     notInGym: '这次训练中的某个动作在该健身房已不可用。请重新生成训练。',
   },

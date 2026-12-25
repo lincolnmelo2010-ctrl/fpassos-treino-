@@ -5,7 +5,7 @@ export const common = {
   generatedSessionsProgram: 'Sessões geradas',
   generatedSession: 'Sessão gerada',
   metadata: {
-    description: 'Registro de treino de força e coach pessoal com IA.',
+    description: 'Registro de treino de força e treinador pessoal com IA.',
   },
   actions: {
     add: 'Adicionar',
@@ -68,13 +68,13 @@ export const common = {
   language: {
     label: 'Idioma',
     change: 'Mudar idioma',
-    description: 'Escolha o idioma da interface do GymCoach.',
+    description: 'Escolha o idioma da interface do FPassos Treino.',
     english: 'Inglês',
     french: 'Francês',
     russian: 'Russo',
     german: 'Alemão',
     spanish: 'Espanhol',
-    portuguese: 'Português',
+    portuguese: 'Português (Brasil)',
     italian: 'Italiano',
     dutch: 'Neerlandês',
     polish: 'Polonês',
@@ -102,7 +102,7 @@ export const common = {
     // Legacy sets the sync stopped sending for this account (issue #496).
     unsentTitle: 'Séries que não puderam ser enviadas',
     unsentDescription:
-      'Há séries salvas neste dispositivo que não puderam ser enviadas ({count}): o treino delas não foi encontrado na sua conta. Se outra pessoa usa o GymCoach neste dispositivo, elas podem ser dessa pessoa e serão enviadas quando ela entrar. Descarte-as apenas se ninguém precisar delas.',
+      'Há séries salvas neste dispositivo que não puderam ser enviadas ({count}): o treino delas não foi encontrado na sua conta. Se outra pessoa usa o FPassos Treino neste dispositivo, elas podem ser dessa pessoa e serão enviadas quando ela entrar. Descarte-as apenas se ninguém precisar delas.',
     unsentKeep: 'Manter',
     unsentDiscard: 'Descartar',
     unsentDiscardError: 'Não foi possível descartar as séries. Tente novamente.',

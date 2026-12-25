@@ -181,7 +181,7 @@ export const settings = {
         'Importez vos séances cardio depuis Apple Santé : {hint}. Vérifiez l’aperçu ici, puis confirmez.',
       chooseFile: 'Choisir export.zip',
       privacy:
-        'L’export est lu sur cet appareil, quelle que soit sa taille : seuls les résumés des séances (type, date, durée, distance, fréquence cardiaque) sont envoyés à votre serveur GymCoach. Les séances de musculation sont ignorées, et les séances déjà présentes dans votre historique ne sont pas importées deux fois.',
+        'L’export est lu sur cet appareil, quelle que soit sa taille : seuls les résumés des séances (type, date, durée, distance, fréquence cardiaque) sont envoyés à votre serveur FPassos Treino. Les séances de musculation sont ignorées, et les séances déjà présentes dans votre historique ne sont pas importées deux fois.',
       reading: 'Lecture de l’export : {read} sur {total} Mo',
       sending: 'Envoi du lot {done} sur {total}',
       waiting: 'Limite d’import atteinte, reprise dans {seconds} s',
@@ -215,7 +215,7 @@ export const settings = {
         'Récupérez vos activités Strava : {hint}. Vérifiez l’aperçu ici, puis confirmez.',
       chooseFile: 'Choisir l’archive Strava',
       privacy:
-        'L’archive est décompressée sur cet appareil : seuls ses fichiers d’activité (FIT, GPX, TCX) sont envoyés à votre serveur GymCoach ; les photos et tout le reste ne sont jamais lus. Les imports sont limités à 10 requêtes par minute, un long historique prend donc un moment : gardez cet onglet ouvert. Les activités déjà présentes dans votre historique ne sont pas importées deux fois.',
+        'L’archive est décompressée sur cet appareil : seuls ses fichiers d’activité (FIT, GPX, TCX) sont envoyés à votre serveur FPassos Treino ; les photos et tout le reste ne sont jamais lus. Les imports sont limités à 10 requêtes par minute, un long historique prend donc un moment : gardez cet onglet ouvert. Les activités déjà présentes dans votre historique ne sont pas importées deux fois.',
       checking:
         'Vérification de l’archive : {read} sur {total} Mo, {count, plural, one {# activité vérifiée} other {# activités vérifiées}}',
       importing:
@@ -237,7 +237,7 @@ export const settings = {
       withoutFile:
         '{count, plural, one {# activité sans fichier (saisie à la main sur Strava) sera ignorée} other {# activités sans fichier (saisies à la main sur Strava) seront ignorées}}',
       unsupported:
-        '{count, plural, one {# fichier dans un format que GymCoach ne lit pas sera ignoré} other {# fichiers dans un format que GymCoach ne lit pas seront ignorés}}',
+        '{count, plural, one {# fichier dans un format que FPassos Treino ne lit pas sera ignoré} other {# fichiers dans un format que FPassos Treino ne lit pas seront ignorés}}',
       tooLarge:
         '{count, plural, one {# fichier de plus de 5 Mo sera ignoré} other {# fichiers de plus de 5 Mo seront ignorés}}',
       unreadableFiles:
@@ -250,7 +250,7 @@ export const settings = {
   mcp: {
     title: 'ChatGPT et MCP',
     description:
-      'Connectez un agent IA externe à vos données GymCoach. Les jetons peuvent être révoqués à tout moment.',
+      'Connectez un agent IA externe à vos données FPassos Treino. Les jetons peuvent être révoqués à tout moment.',
     keyName: 'Nom de la connexion',
     create: 'Créer la connexion',
     created: 'Connexion MCP créée.',
